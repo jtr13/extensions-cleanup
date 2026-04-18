@@ -16,18 +16,11 @@ editor_options:
 #| label: setup
 #| warning: false
 #| message: false
-#source("R/prepare_data.R")
 library(tidyverse)
 library(exttools)
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 load(file = "data/cran_objects.RData")
 load(file = "data/gal_objects.RData")
-# cran_db <- tools::CRAN_package_db()
-# save(cran_db, file = "data/cran_db.Rdata")
-load(file = "data/cran_db.RData")
-# archive_df <- build_archive_df()
-# save(archive_df, file = "data/archive_df.Rdata")
-load(file = "data/archive_df.Rdata")
 ggcolor <- "#FDD84B"
 ```
 
