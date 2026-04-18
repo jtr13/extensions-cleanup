@@ -1,0 +1,909 @@
+---
+title: "Pre ggproto"
+author: Joyce Robbins
+date: today
+format: 
+  html: default
+execute: 
+  echo: true
+  message: false
+  warning: false
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+#| label: setup
+#| warning: false
+#| message: false
+#source("R/prepare_data.R")
+library(tidyverse)
+library(exttools)
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+load(file = "data/cran_objects.RData")
+load(file = "data/gal_objects.RData")
+# cran_db <- tools::CRAN_package_db()
+# save(cran_db, file = "data/cran_db.Rdata")
+load(file = "data/cran_db.RData")
+# archive_df <- build_archive_df()
+# save(archive_df, file = "data/archive_df.Rdata")
+load(file = "data/archive_df.Rdata")
+ggcolor <- "#FDD84B"
+```
+
+## CRAN 
+
+Let's get all packages with ggplot2 deps:
+
+```{r}
+ggcrandeps <- 
+  in_out_grammar |> 
+  filter(!is.na(dep_type) | package == "ggplot2") |> 
+  mutate(category = if_else(package %in% in_grammar_cran$package,
+                            "in grammar", "other"))
+# columns: 
+# [1] "package" "dep_type"  "first_release" "category"   
+```
+
+### In grammar before 2016
+
+```{r}
+#| label: cran_in_grammar
+#| cache: true
+cran_in <- in_grammar_cran |> 
+  filter(year(first_release) < 2016)
+
+cran_in <- cran_in |> 
+  rowwise() |> 
+  mutate(first_cran = get_first_export_cran(package, fname,
+                                            date_only = TRUE)) |> 
+  ungroup()
+
+cran_first_export_pre2016 <- cran_in |> filter(year(first_cran) < 2016)
+```
+
+
+
+```{r}
+#| label: findrepos
+#| eval: false
+# all in grammar components from CRAN whose package first release was
+# before 2016 and found GitHub username, repo
+# x <- in_grammar_cran |> 
+#   filter(year(first_release) < 2016) |> 
+# left_join(cran_db |> select(package = Package, BugReports, URL)) |> 
+#   rowwise() |>
+#   mutate(
+#     gh = list(extract_github_repo(paste(BugReports, URL)))
+#   ) |>
+#   tidyr::unnest_wider(gh) |> 
+#   select(package, github_user, github_repo, fname, first_release)
+# # 625 rows
+# 
+# x <- x |> 
+#   filter(!is.na(github_repo) & !is.na(github_user)) |> 
+#   rowwise() |> 
+#   mutate(first_export = get_first_export_github(github_user,
+#      github_repo, fname)) |> 
+#   arrange(first_export)
+# # 443 rows, 38 packages
+# # write_csv(x, "data/pre2016firstexport.csv")
+```
+
+
+```{r}
+# all in grammar components from CRAN whose package first release
+# was before 2016 and found GitHub username, repo
+gh_pre2016 <- read_csv("data/pre2016firstexport.csv") |> 
+  rename(first_gh = first_export)
+# dim 443, 6
+
+# take cran first exports before 2016 and add github first exports
+pre2016 <- left_join(cran_first_export_pre2016, gh_pre2016) |> 
+  mutate(first_export = pmin(first_cran, first_gh, na.rm = TRUE))
+# dim 353, 10
+
+# first_export is the earlier of first_export_cran, first_export_github, need it for slice_min:
+
+pkgs <- pre2016 |> 
+  group_by(package) |> 
+  slice_min(first_export, n = 1, with_ties = FALSE) |> 
+  arrange(first_export)
+# dim 26, 10
+
+# commit_info_pkg <- pmap(list(pkgs$github_user, pkgs$github_repo,
+#  pkgs$fname), get_first_commit) |> list_rbind()
+# dim 22, 7
+# 
+# write_csv(commit_info_pkg, file = "data/commit_info_pkg.csv")
+```
+
+
+```{r}
+commit_info_pkg <- read_csv("data/commit_info_pkg.csv") 
+```
+
+```{r}
+#| label: first-cran-mention
+#| cache: true
+# 3/16/26 I cannot figure out why I decided I needed to look at the code
+#  on GitHub if exportPattern was used. It makes no sense.
+# 
+# Will attempt to fix with new function `get_first_function_cran()`
+# 
+pkgs <- pkgs |> mutate(first_mention_cran = get_first_mention_cran(package, fname, date_only = TRUE))
+
+pkgs <- left_join(pkgs, commit_info_pkg) |>
+  mutate(first_all = pmin(first_export, first_commit, first_mention_cran, na.rm = TRUE))
+# dim 26, 17
+```
+
+```{r}
+pkgs |> 
+  select(package, first_gh, first_mention_cran, first_commit, first_cran) |> 
+  pivot_longer(cols = -package) |> 
+  group_by(package) |> 
+  mutate(rank = factor(as.numeric(factor(value)))) |> 
+  ggplot(aes(x = fct_reorder(name, as.numeric(value), .fun = sum, .na_rm = TRUE),
+             y = fct_reorder(package, as.numeric(value), .fun = sum, .na_rm = TRUE),
+             fill = rank)) + 
+  geom_tile(color = "white") +
+  scale_fill_brewer(palette = "Reds", direction = -1, na.value = "grey80") +
+  labs(x = NULL, y = NULL) +
+  theme_classic()
+```
+
+### Out of grammar
+
+(or in grammar rejects: release before 2016 but first component after)
+
+```{r}
+#| label: findreposout
+#| eval: false
+# x <- ggcrandeps |> 
+#   filter(year(first_release) < 2016) |> 
+#   filter(category == "other" | !(package %in% pkgs$package))
+#   
+# x <- x |> left_join(cran_db |> select(package = Package, BugReports, URL)) |> 
+#   rowwise() |>
+#   mutate(
+#     gh = list(extract_github_repo(paste(BugReports, URL)))
+#   ) |>
+#   tidyr::unnest_wider(gh) |> 
+#   select(package, github_user, github_repo, first_release) 
+# 
+# x2 <- pmap(list(x$github_user, x$github_repo, "ggplot"), get_first_call_github) |> 
+#   list_rbind()
+# 
+# cran_out <- left_join(x, x2) |> left_join(ggcrandeps)
+# write_csv(cran_out, "data/cran_out.csv")
+```
+
+Packages previously missed:
+
+```{r}
+cran_out <- read_csv("data/cran_out.csv")
+cran_out |> filter(year(first_call) < 2016) |> filter(category == "in grammar") |> arrange(first_release)
+```
+
+Number of out of grammar packages released before 2016 (any ggplot2 dependency)
+
+```{r}
+nrow(cran_out)
+# 611
+```
+
+Number with GitHub repos
+
+```{r}
+cran_out |> filter(!is.na(github_repo)) |> nrow()
+# 385
+```
+
+Number with ggplot2 calls in an R file
+
+```{r}
+cran_out |> filter(!is.na(first_call)) |> nrow()
+# 277
+```
+
+CRAN out-of-grammar-before-2016 packages that start with gg:
+
+```{r}
+cran_out |> filter(str_detect(package, "^[Gg][Gg]"))
+# GGally, ggeneaology, ggExtra, ggfortify, ggmcmc
+```
+
+
+## CRAN
+
+```{r}
+#| eval: false
+# x <- ggcrandeps |> 
+#   filter(year(first_release) < 2016) |> 
+#   filter(category == "other" | !(package %in% pkgs$package))
+# 
+# x2 <- map2(x$package, "ggplot", get_first_call_cran) |> 
+#   list_rbind()
+# 
+# cran_out2 <- left_join(x, x2) |> left_join(ggcrandeps) |> 
+#   rename(first_call_cran = first_call, file_cran = file) |> 
+#   select(-fname)
+# 
+
+```
+
+```{r}
+# cran_out3 <- left_join(cran_out, cran_out2)
+# write_csv(cran_out3, "data/cran_out3.csv")
+```
+
+
+### Combine
+
+```{r}
+cran_out3 <- read_csv("data/cran_out3.csv")
+
+nrow(cran_out3)
+# 611
+# 
+cran_out3 |> filter(!is.na(first_call)) |> nrow()
+# 277 have ggplot2 calls on GitHub
+
+cran_out3 |> filter(!is.na(first_call_cran)) |> nrow()
+# 460 have ggplot2 calls on CRAN
+
+cran_out3 |> filter(!is.na(first_call_cran) & !is.na(first_call)) |> nrow()
+# 271
+# 
+cran_out3 |> filter(!is.na(first_call_cran)) |> 
+  filter(year(first_call_cran) < 2016) |> nrow()
+
+# 259 
+# 
+cran_out3 <- cran_out3 |> 
+  mutate(gallery = if_else(package %in% gallery$package,
+                           TRUE, FALSE))
+```
+
+```{r}
+#| label: ggplot2calls
+cran_out3 |> filter(!is.na(first_call_cran)) |> 
+  filter(year(first_call_cran) < 2016) |> 
+  ggplot(aes(x = year(first_call_cran))) +
+  geom_bar(fill = "cornflowerblue") + 
+  scale_x_continuous(breaks = 2008:2015) +
+  labs(title = "Packages with <span style= font-family:mono>ggplot()</span> calls",
+       subtitle = "by year of first call on CRAN",
+  x = NULL, y = "number of packages") + 
+  scale_y_continuous(expand = c(0, 0)) +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor.x = element_blank(),
+        plot.title = ggtext::element_markdown())
+```
+
+```{r}
+cran_out3 |> filter(!is.na(first_call_cran)) |> 
+  filter(year(first_call_cran) < 2016) |> 
+  ggplot(aes(x = year(first_call_cran))) +
+  geom_bar(fill = "cornflowerblue") + 
+  scale_x_continuous(breaks = 2008:2015) +
+  labs(title = "Packages with <span style= font-family:mono>ggplot()</span> calls",
+       subtitle = "by year of first call on CRAN",
+  x = NULL, y = "number of packages") + 
+  scale_y_continuous(expand = c(0, 0)) +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor.x = element_blank(),
+        plot.title = ggtext::element_markdown())
+```
+
+
+
+
+
+
+## Gallery only
+
+```{r}
+#| cache: true
+gal_not_cran <- gallery |> filter(!on_cran) |> 
+  mutate(
+    gh = map(url, extract_github_repo)
+  ) |>
+  tidyr::unnest_wider(gh) |> 
+  mutate(first_repo_commit = pmap_vec(list(github_user, github_repo), get_first_repo_commit, date_only = TRUE, .ptype = as.Date(NA)))
+
+gal_only_pre <- gal_not_cran |> filter(year(first_repo_commit) < 2016)
+
+gal_only_pre
+
+map2(gal_only_pre$package, gal_only_pre$url, in_grammar_check_github) |> unlist()
+```
+
+Only pre2016 packages not on CRAN: "ggalt"   "geomnet" "ggtech"  "ggthemr" 
+
+All are in grammar. TO DO: add to in grammar analysis.
+
+```{r}
+#| label: gal-only-components
+#| cache: true
+gal_only_pre_components <- map2(gal_only_pre$package, gal_only_pre$url, get_components_github) |> list_rbind() |> left_join(gal_not_cran) |> 
+    mutate(first_commit = pmap_vec(list(github_user, github_repo, fname), get_first_commit, date_only = TRUE, .ptype = as.Date(NA))) |> 
+  filter(year(first_commit) < 2016)
+  
+gal_only_pre_components
+
+```
+
+Only ggalt and geomnet have pre 2016 components
+
+## In grammar (CRAN)
+
+### By year of first CRAN release
+
+Year of first CRAN release is determined by finding in earliest release year on CRAN or in the CRAN archive by searching `tools::CRAN_package_db()` and `tools::CRAN_archive_db()` (for full code, see [get_first_release()](https://github.com/jtr13/exttools/blob/main/R/get_first_release.R).
+
+```{r}
+n <- in_out_grammar |> filter(!is.na(dep_type)) |> nrow()
+```
+
+
+The packages searched are the `{r} n` on CRAN that depend on or import **ggplot2** determined by searching `tools::CRAN_package_db()`. (Database originally created [with this code](https://github.com/jtr13/exttools/blob/main/historical/classify_imports_depends.R) that does other stuff too.)
+
+```{r}
+#| label: CRANplot
+#| fig-width: 10
+#| fig-height: 2
+# from historical_package_analysis.qmd
+ggcrandeps |> 
+  filter(category == "in grammar") |> 
+  filter(year(first_release) < 2016) |> 
+  group_by(year(first_release)) |> 
+  arrange(desc(tolower(package))) |> 
+  mutate(y = row_number()) |> 
+  ggplot(aes(x = year(first_release))) +
+  geom_bar(color = "black", fill = ggcolor, width = 1, alpha = .7) +
+  geom_text(aes(y = y, label = package), size = 3, vjust = 1.2) +
+  scale_x_continuous(breaks = 2005:2015, minor_breaks = NULL) +
+  scale_y_continuous(limits = c(0, 15), breaks = seq(0, 16, 2), expand = c(0,0)) +
+  labs(
+    title = "Year of first release on CRAN (in grammar)",
+    subtitle = "2006–2015",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank()) 
+```
+
+### By first appearance in NAMESPACE on CRAN
+
+Old packages may add ggplot2 functionality later on so year of first release doesn't capture the ggplot2 addition date. Therefore I look for the first date the specific function was exported in NAMESPACE.
+
+The following functions are in packages that were first released on CRAN before 2016:
+
+```{r}
+#| code-fold: false
+nrow(cran_in)
+```
+
+
+(Note: ggplot2's NAMESPACE before 2010 did not list packages individually.)
+
+Now we'll look at the first appearance of the function in NAMESPACE, which could easily be much after the first release of the package.
+
+Indeed, the number of functions drops by almost half:
+
+```{r}
+#| code-fold: false
+nrow(cran_first_export_pre2016)
+```
+
+Now we'll view the date of the earliest grammatical component export for each package. 
+
+```{r}
+pkgs |> 
+  rename(first_cran_export = first_cran) |> 
+  group_by(year(first_cran_export)) |> 
+  arrange(desc(tolower(package))) |> 
+  mutate(y = row_number()) |> 
+  ggplot(aes(x = year(first_cran_export))) +
+  geom_bar(color = "black", fill = ggcolor, width = 1, alpha = .7) +
+  geom_text(aes(y = y, label = package), size = 3, vjust = 2) +
+  scale_x_continuous(breaks = 2005:2015, minor_breaks = NULL) +
+  scale_y_continuous(limits = c(0, 15), breaks = seq(0, 16, 2), expand = c(0,0)) +
+  labs(title = "Year of first CRAN export of grammatical component", x = NULL, y = NULL) +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank()) 
+```
+
+
+## Combined in and out of grammar
+
+```{r}
+cran_out3_small <- cran_out3 |> 
+  select(package, first_cran = first_call_cran) |> 
+  filter(!is.na(first_cran)) |>
+  mutate(category = "other")
+combined <- pkgs |>
+  select(package, first_cran) |>
+  mutate(category = "in grammar") |>
+  bind_rows(cran_out3_small) |> 
+  filter(year(first_cran) < 2016)
+```
+
+```{r}
+ggplot(combined, aes(x = year(first_cran), fill = category)) + geom_bar()
+```
+
+
+
+
+## Now compare with GitHub dates
+
+(Need to update with first_mention_cran)
+
+Packages with `first_all` = first commit and first gh export and first cran export:
+
+```{r}
+pkgs |> filter(first_all == first_commit,
+               first_all == first_gh,
+               first_all == first_cran) |> pull(package)
+```
+
+Packages with `first_all` = first commit and first gh export only
+
+```{r}
+pkgs |> filter(first_all == first_commit,
+               first_all == first_gh,
+               first_all != first_cran) |> pull(package)
+```
+
+Packages with `first_all` = first cran export only
+
+```{r}
+pkgs |> 
+  mutate(first_commit = ifelse(is.na(first_commit), 0, first_commit),
+         first_gh = ifelse(is.na(first_gh), 0, first_gh)) |> 
+  filter(first_all != first_commit,
+               first_all != first_gh,
+               first_all == first_cran) |> pull(package)
+```
+
+Packages not available on GitHub:
+
+```{r}
+pkgs |> filter(is.na(first_commit)) |> pull(package)
+```
+
+
+
+```{r}
+#| label: commit_info_fname
+
+# commit_info_fname <- pmap(list(pre2016$github_user, pre2016$github_repo, pre2016$fname), get_first_commit) |> list_rbind()
+# 
+# More ugly which can be fixed now
+# 
+# commit_info_fname$fname <- pre2016$fname[!is.na(pre2016$github_user)]
+# 
+# commit_info_fname$package <- pre2016$package[!is.na(pre2016$github_user)]
+# 
+# write_csv(commit_info_fname, file = "data/commit_info_fname.csv")
+# 
+commit_info_fname <- read_csv("data/commit_info_fname.csv")
+```
+
+Duplicates are causing problems 
+
+```{r}
+dupes <- pre2016$fname[duplicated(pre2016$fname)]
+pre2016 |> filter(fname %in% dupes) |> select(package, fname) |> arrange(fname)
+```
+
+Added package name to commit_info_fname since package + fname combos are unique
+
+
+```{r}
+#| label: get-first-mention
+#| cache: true
+pre2016 <- left_join(pre2016, commit_info_fname) |> 
+  rowwise() |> 
+  mutate(first_mention_cran = get_first_mention_cran(package, fname, date_only = TRUE)) |> 
+  mutate(first_all = pmin(first_export, first_commit, first_mention_cran, na.rm = TRUE)) |> 
+  ungroup()
+```
+
+
+
+
+
+```{r}
+pkgs |> 
+  group_by(year(first_all)) |> 
+  arrange(desc(tolower(package))) |> 
+  mutate(y = row_number()) |> 
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(color = "black", fill = "#FDD84B", width = 1, alpha = .7) +
+  geom_text(aes(y = y, label = package), size = 3, vjust = 2) +
+  scale_x_continuous(breaks = 2005:2015, minor_breaks = NULL) +
+  scale_y_continuous(limits = c(0, 15), breaks = seq(0, 16, 2), expand = c(0,0)) +
+  labs(
+    title = "Year of first appearence of grammatical component",
+    subtitle = "First export on CRAN or first or ...",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank()) 
+```
+
+
+```{r}
+#| fig-width: 10
+pre2016 |>
+  group_by(year(first_all)) |>
+  arrange(desc(tolower(fname))) |>
+  mutate(y = row_number()) |>
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(aes(fill = component), width = 1, alpha = .5) +
+  geom_text(aes(y = y, label = fname), size = 2, vjust = 1) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  labs(title = "Year of first commit of grammatical component", x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank())  
+```
+
+```{r}
+#| label: remove-ggplot2
+#| fig-width: 10
+pre2016 |>
+  filter(package != "ggplot2") |> 
+  group_by(year(first_all)) |>
+  arrange(desc(tolower(fname))) |>
+  mutate(y = row_number()) |>
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(aes(fill = component), width = 1, alpha = .5) +
+  geom_text(aes(y = y, label = fname), size = 2, vjust = 1) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  labs(title = "Year of first commit of grammatical component (CRAN only)", x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank())  
+```
+
+
+Distribution of exported functions by package pre 2016
+
+```{r}
+class(pre2016$package)
+pre2016 <- pre2016 |> 
+  mutate(which_package = if_else(package %in% c("ggplot2", "ggthemes", "ggtern"), package, "other"))
+
+pre2016 |> 
+  group_by(which_package) |> 
+  count()
+```
+
+
+
+```{r}
+#| label: alphabet
+#| fig-width: 10
+#| fig-height: 10
+# colors based on pals::alphabet()
+
+colors <- c("#FF8674", "#FFFFA4", "#CB4343", "#9166FF", "#E7FF98", "#6AFAFB", "#698C42", "#FFBB7C", "#4D61A4", "#E94BAB", "#ADDD36", "#AF9B42", "#B4FFC9","#F7E1A0", "#FFD9B7", "#FFBFCC", "#4AE160", "#43855C", "grey80", "#45B5AB", "#9971A8", "#C46743", "#5196FC", "#F3B9FF", 
+"#FF7071", "#FDD84B")
+
+pre2016 |> group_by(package) |> count()
+
+
+# this is not producing consistent results
+# pre2016 <- pre2016 |> 
+#   mutate(package = fct_rev(fct_infreq(package)))
+
+pre2016 <- pre2016 |> 
+  mutate(package = if_else(package == "RcmdrPlugin.KMggplot2", "Rcmdr..ggplot2", package))
+
+package_order <- pre2016 |> group_by(package) |> 
+  count() |> arrange(n) |> pull(package)
+
+
+pre2016 <-  pre2016 |> 
+  mutate(package = factor(package, levels = package_order))
+
+p1 <- pre2016 |>
+  ggplot(aes(x = year(first_all), fill = package,
+            label = package)) +
+  geom_bar(color = "grey50", width = 1, alpha = .75) +
+  geom_text(color = "grey20", stat = "count", position = position_stack(vjust = 0.5), size = 3) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = colors) +
+  labs(title = "Year of first commit of grammatical component", subtitle = "(or first CRAN export if GitHub info not available)", x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank())
+p1
+```
+
+
+```{r}
+#| label: alphabet2
+#| fig-width: 10
+#| fig-height: 10
+# colors based on pals::alphabet()
+
+fourcolors <- c("#FDD84B", "#F3B9FF","#FF7071", "#5196FC")
+
+plot_data <- pre2016 |> 
+  select(package, first_all, which_package)
+
+plot_data |>
+  ggplot(aes(x = factor(year(first_all)), label = package, group = package, fill = which_package)) +
+  geom_bar(color = "grey50", alpha = .5) +
+  geom_text(color = "grey20", stat = "count", position = position_stack(vjust = 0.5), size = 3) +
+  scale_x_discrete() +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = fourcolors) +
+  labs(title = "Year of first commit of grammatical component", subtitle = "(or first CRAN export if GitHub info not available)", x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank())
+```
+
+
+```{r}
+#| label: alphabet3
+#| fig-width: 10
+#| fig-height: 7
+library(patchwork)
+# colors based on pals::alphabet()
+
+fourcolors <- c("#FDD84B", "#FF7071", "#F3B9FF","#5196FC")
+p4 <- plot_data |>
+    mutate(which_package = fct_relevel(which_package, "ggthemes", after = 1)) |> 
+  ggplot(aes(x = factor(year(first_all)), fill = which_package)) +
+  geom_bar(color = "grey50", width = 1, alpha = .5, 
+           position = position_stack(reverse = TRUE)) +
+  scale_x_discrete() +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = fourcolors) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        legend.position = "bottom",
+        legend.title = element_blank(),
+        panel.grid.minor.y = element_blank())
+
+other <- 
+plot_data |>
+  mutate(year = factor(year(first_all))) |> 
+  filter(which_package == "other") |> 
+  ggplot(aes(x = year, group = package,
+            label = package)) +
+  geom_bar(color = "grey50", fill = "#5196FC", width = 1, alpha = .5) +
+  geom_text(color = "grey20", stat = "count", position = position_stack(vjust = 0.5), size = 3.25) +
+  scale_x_discrete(drop = FALSE) +
+  scale_y_continuous(expand = c(0,0)) +
+  labs(x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor.y = element_blank())
+
+p4 / other
+```
+
+
+Redoing the above graph with GitHub only gallery pacakges (ggalt and geomnet). (This is the only one.)
+
+```{r}
+# Important: use these numbers in article
+# 
+plot_data2 <-  
+  rbind(plot_data, gal_only_pre_components |> select(package, first_all = first_commit) |> 
+          mutate(which_package = "other"))
+
+nrow(plot_data2)
+# 365 
+ 
+plot_data2 |> group_by(package) |> count() |> arrange(-n)
+# ggplot2 170
+# ggthemes 77
+# ggtern 55
+# next highest: qdap, ggalt 8
+```
+
+
+
+```{r}
+#| label: alphabet4
+#| fig-width: 10
+#| fig-height: 7
+
+plot_data2 <-  
+  rbind(plot_data, gal_only_pre_components |> select(package, first_all = first_commit) |> 
+          mutate(which_package = "other"))
+
+package_order <- plot_data2 |> group_by(package) |> 
+  count() |> arrange(n) |> pull(package)
+
+
+plot_data2 <-  plot_data2 |> 
+  mutate(package = factor(package, levels = package_order))
+
+
+p4 <- plot_data2 |>
+    mutate(which_package = fct_relevel(which_package, "ggthemes", after = 1)) |> 
+  ggplot(aes(x = factor(year(first_all)), fill = which_package)) +
+  geom_bar(color = "grey50", width = 1, alpha = .5, 
+           position = position_stack(reverse = TRUE)) +
+  scale_x_discrete() +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = fourcolors) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        legend.position = "bottom",
+        legend.title = element_blank(),
+        panel.grid.minor.y = element_blank())
+
+other <- 
+plot_data2 |>
+  mutate(year = factor(year(first_all))) |> 
+  filter(which_package == "other") |> 
+  ggplot(aes(x = year, group = package,
+            label = package)) +
+  geom_bar(color = "grey50", fill = "#5196FC", width = 1, alpha = .5) +
+  geom_text(color = "grey20", stat = "count", position = position_stack(vjust = 0.5), size = 3) +
+  scale_x_discrete(drop = FALSE) +
+  scale_y_continuous(expand = c(0,0)) +
+  labs(x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor.y = element_blank())
+
+p4 / other + plot_layout(heights = c(2.5, 4.5))
+```
+
+
+
+```{r}
+#| fig-width: 10
+#| fig-height: 6
+
+
+pre2016 |>
+  filter(which_package == "other") |> 
+  ggplot(aes(x = year(first_all), fill = package,
+            label = package)) +
+  geom_bar(color = "grey50", width = 1, alpha = .75) +
+  geom_text(color = "grey20", stat = "count", position = position_stack(vjust = 0.5), size = 3.5) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = colors) +
+  labs(title = "Year of first commit of grammatical component", subtitle = "(or first CRAN export if GitHub info not available)", x = NULL, y = NULL) +
+  guides(fill = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank())
+```
+
+
+
+
+```{r}
+#| label: crazy
+#| fig-width: 10
+#| fig-height: 10
+#| 
+pre2016 |>
+  group_by(year(first_all)) |>
+  arrange(fct_rev(package), fname) |>
+  mutate(y = row_number()) |>
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(aes(fill = package, color = package), width = 1, alpha = .5) +
+  geom_text(aes(y = y, label = paste0(package, "::")), vjust = 1,  size = 2) +
+  geom_text(aes(y = y, label = fname), size = 2, vjust = 1, nudge_y = -.5) +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = colors) +
+  scale_color_manual(values = colors) +
+  labs(title = "Year of first commit of grammatical component", x = NULL, y = NULL) +
+  guides(fill = "none", color = "none") +
+  theme_minimal(10) +
+  theme(panel.grid.major.x = element_blank())  
+
+```
+
+
+```{r}
+#| label: crazy_no_pkg_names
+#| fig-width: 10
+#| fig-height: 10
+p2 <- pre2016 |>
+  group_by(year(first_all)) |>
+  arrange(fct_rev(package), fname) |>
+  mutate(y = row_number()) |>
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(aes(fill = package, color = package), width = 1, alpha = .5) +
+  geom_text(aes(y = y, label = fname), size = 2, vjust = 1) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = colors) +
+  scale_color_manual(values = colors) +
+  labs(title = "Year of first commit of grammatical component", x = NULL, y = NULL) +
+  guides(fill = "none", color = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank())  
+p2
+```
+
+
+```{r}
+#| fig-width: 10
+#| fig-height: 12
+p1 / p2
+```
+
+
+
+```{r}
+#| label: crazy_other
+#| fig-width: 10
+#| fig-height: 6
+
+pre2016 |>
+  filter(which_package == "other") |> 
+  group_by(year(first_all)) |>
+  arrange(fct_rev(package), fname) |>
+  mutate(y = row_number()) |>
+  ggplot(aes(x = year(first_all))) +
+  geom_bar(aes(fill = package, color = package), width = 1, alpha = .5) +
+  geom_text(aes(y = y, label = paste0(package, "::")), vjust = 1,  size = 3) +
+  geom_text(aes(y = y, label = fname), size = 3, vjust = 1, nudge_y = -.5) +
+  scale_x_continuous(breaks = 2007:2015) +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_manual(values = colors) +
+  scale_color_manual(values = colors) +
+  labs(title = "Year of first commit of grammatical component", x = NULL, y = NULL) +
+  guides(fill = "none", color = "none") +
+  theme_minimal(14) +
+  theme(panel.grid.major.x = element_blank()) 
+```
+
+
+TO DO:
+- add in early gallery packages
+
+
+
+
+
+### By first commit of in grammar components 
+
+or first export on CRAN if first commit not available
+
+
+```{r}
+tabledata <- pre2016  |> 
+  filter(year(first_all) < 2016) |> 
+  select(-package, user = github_user, repo = github_repo)
+
+if(knitr::is_html_output()) {
+  DT::datatable(tabledata)  
+} else {
+  knitr::kable(tabledata)
+}
+
+```
+
+With GitHub repos: 443 (determined in #| label: findrepos)
+
+

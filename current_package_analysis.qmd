@@ -1,0 +1,731 @@
+---
+title: "Current Package Analysis"
+author: Joyce Robbins
+prefer-html: true
+format: 
+  html:
+    code-fold: true
+    toc: true
+    fig-width: 6
+    fig-height: 4
+    out_width: 60%
+date: today
+execute: 
+  echo: true
+  message: false
+  warning: false
+editor_options: 
+  chunk_output_type: inline
+---
+
+```{r}
+#| label: setup
+#source("R/prepare_data.R")
+load("data/cran_objects.RData")
+load("data/gal_objects.RData")
+```
+
+
+```{r}
+#| warning: false
+#| message: false
+library(tidyverse)
+library(exttools)
+library(patchwork)
+library(lubridate)
+library(DT)
+```
+
+
+```{r}
+theme_set(theme_minimal(14))
+```
+
+
+Note: this analysis is limited to packages on CRAN that import or depend on `ggplot2` and packages that are self-defined as ggplot2 extensions in the [ggplot2 extensions gallery](https://exts.ggplot2.tidyverse.org/gallery/).
+
+Date of package state: `{r} crandate`
+
+## CRAN
+
+### How many CRAN packages import, depend on or suggest `ggplot2`?
+
+```{r}
+#| label: deps-barchart
+#| fig-width: 6
+#| fig-height: 4
+
+
+in_out_grammar |> 
+  mutate(dep_type = fct_na_value_to_level(dep_type, "none")) |> 
+  ggplot(aes(x = fct_infreq(dep_type))) +
+  geom_bar(fill = "cornflowerblue") +
+  labs(
+    title = "ggplot2 dependencies on CRAN",
+    x = NULL
+  )
+```
+
+`{r} round(mean(!is.na(in_out_grammar$dep_type)) * 100, 1)` % of CRAN packages have a `ggplot2` dependency.
+
+### Counts
+
+```{r}
+#| label: imports-depends-suggests
+in_out_grammar |> 
+  group_by(dep_type) |> 
+  summarize(n = n()) |> 
+  mutate(prop = n/sum(n))
+```
+
+### Packages that start with `gg`:
+
+```{r}
+#| label: starts-with-gg
+in_out_grammar |> 
+  filter(grepl("^[Gg][Gg]", package)) |> 
+  count()
+```
+
+### Starts with "gg" and imports or depends on `ggplot2`
+
+```{r}
+#| label: starts-with-gg-and-dep
+ggcrandeps <- in_out_grammar |> 
+  filter(!is.na(dep_type))
+  
+ggcrandeps |> 
+  filter(grepl("^[Gg][Gg]", package)) |> 
+  count()
+```
+
+(The ones that don't...)
+
+```{r}
+#| label: starts-with-gg-but
+in_out_grammar |> 
+  filter(grepl("^[Gg][Gg]", package)) |> 
+  filter(is.na(dep_type)) |> 
+  pull(package)
+```
+
+
+### How many of these are "in grammar" by dependency type?
+
+(Defined by having an exported function starting with `geom_`, `stat_`, `coord_`, `facet_`, or `theme_`. There may be false positives. If a package has any "in grammar" functions it is classified as in grammar")
+
+```{r}
+#| label: percent-in-grammar
+ggcrandeps <- ggcrandeps |>
+  mutate(category = ifelse(package %in% in_grammar_cran$package, "in grammar", "other"))
+
+ggcrandeps |>        
+  group_by(category) |> 
+  summarize(count = n()) |> 
+  mutate(prop = count / sum(count))
+```
+
+### By dependency type:
+
+```{r}
+#| label: percent-by-dep-type
+ggcrandeps |>  
+  group_by(category, dep_type) |> 
+  summarize(count = n()) |> 
+  mutate(prop = count / sum(count))
+```
+
+
+## CRAN and Gallery
+
+
+```{r}
+#| label: all_pks
+ggcrandeps2 <- ggcrandeps |> 
+  select(package, category) |>
+  mutate(cran = TRUE, gallery = package %in% gallery$package)
+
+gal_not_cran <- gallery |>
+  filter(!on_cran) |> 
+  mutate(category = ifelse(package %in% in_grammar_gal_only$package, "in grammar", "other")) |> 
+  select(package, category) |>
+  mutate(cran = FALSE, gallery = TRUE)
+
+all_pks <- bind_rows(ggcrandeps2, gal_not_cran) |>
+  mutate(
+    starts_with_gg = str_detect(package, "^[Gg][Gg]")
+  )
+
+all_pks |> 
+  group_by(cran, category, gallery, starts_with_gg) |> 
+  summarize(n = n()) |> 
+  arrange(-cran, -gallery, -starts_with_gg, category)
+```
+
+
+```{r}
+#| label: counts_for_article
+#| code-fold: false
+all_pks |> filter(gallery) |> nrow()
+all_pks |> filter(starts_with_gg & !gallery) |> nrow()
+all_pks |> filter(category == "in grammar" & !starts_with_gg & !gallery) |> nrow()
+```
+
+Non grey zone:
+
+```{r}
+#| label: non_grey_zone_count
+#| code-fold: false
+all_pks |> filter(category == "in grammar" | gallery | starts_with_gg) |> nrow()
+```
+
+
+
+```{r}
+#| label: upset
+library(ggVennDiagram)
+
+venn_list4 <- list(
+    cran = all_pks$package[all_pks$cran],
+    in_grammar = all_pks$package[all_pks$category == "in grammar"],
+    starts_with_gg = all_pks$package[all_pks$starts_with_gg],
+    gallery = all_pks$package[all_pks$gallery]
+  )
+
+venn <- Venn(venn_list4)
+plot_upset(venn, order.set.by = "none", sets.bar.position = "right")
+```
+
+
+```{r}
+#| label: venn432
+#| fig-width: 12
+
+set_totals <- map(venn_list4, length) |> unlist()
+before_space <- c("  ", "", "              ", "  ")
+after_space <- c("", "            ", "", "")
+
+p1 <- ggVennDiagram(venn_list4,
+                    category.names = paste0(names(venn_list4), "\n", before_space, "(", set_totals, ")", after_space),
+                    set_size = 4,
+                    label = "count",
+        set_color = c("#59A14F","#FDC301","#E15759","#4E79A7")) +
+  scale_fill_gradient2(low="white", mid = "white", high="grey80", midpoint = 2000, guide = "none")
+
+all_pks_small <- all_pks |> 
+  filter(starts_with_gg | category == "in grammar" | gallery)
+
+venn_list3 <- list(
+    in_grammar = all_pks_small$package[all_pks_small$category == "in grammar"],
+    `starts_with_gg..........` = all_pks_small$package[all_pks_small$starts_with_gg],
+  gallery = all_pks_small$package[all_pks_small$gallery]
+  )
+
+p2 <- ggVennDiagram(venn_list3, label = "count", set_color = c("#FDC301","#E15759","#4E79A7")) +
+  scale_fill_gradient(low="white", high="white", guide = "none")
+
+all_pks_tiny <- all_pks |> 
+  filter(starts_with_gg | category == "in grammar")
+
+venn_list2 <- list(
+    in_grammar = all_pks_tiny$package[all_pks_tiny$category == "in grammar"],
+    starts_gg = all_pks_tiny$package[all_pks_tiny$starts_with_gg]
+  )
+
+p3 <- ggVennDiagram(venn_list2, label = "count", set_color = c("#FDC301", "#E15759"), shape_id = 201) +
+  scale_fill_gradient(low="white", high="white", guide = "none")
+
+p1 + p2 + p3
+```
+
+
+```{r}
+#| label: venn4
+#| dependson: venn432
+#| fig-width: 6
+#| fig-height: 4
+p1
+```
+
+Number of in grammar packages
+
+```{r}
+#| label: in_grammar_Venn
+#| fig-width: 3.5
+#| fig-height: 1.5
+all_pks |> filter(category == "in grammar") |> count()
+
+all_pks_in_grammar <- all_pks |> 
+  filter(category == "in grammar")
+
+venn_list2 <- list(
+    cran = all_pks_in_grammar$package[all_pks_in_grammar$cran],
+    gallery = all_pks_in_grammar$package[all_pks_in_grammar$gallery]
+  )
+
+ggVennDiagram(venn_list2, label = "count", set_color = c("#59A14F", "#4E79A7"), shape_id = 201) +
+  scale_fill_gradient(low="white", high="white", guide = "none")
+
+```
+
+
+
+
+## Gallery packages ()
+
+```{r}
+#| label: multidimensional-gallery
+#| fig-width: 10
+#| fig-height: 10
+
+# fill colors from: https://tsitsul.in/pdf/colors/bright_6.pdf
+
+plot_df <-
+  gallery |>
+  left_join(all_pks |> select(package, category)) |> 
+  mutate(dep_type = fct_relevel(dep_type, "imports")) |> 
+  mutate(dep_type = fct_recode(dep_type, 
+     `imports\nggplot2` = "imports",
+     `depends on\nggplot2` = "depends",
+     `suggests\nggplot2` = "suggests")) |> 
+  mutate(location = ifelse(on_cran, "on CRAN", "not on CRAN")) |> 
+  mutate(location = factor(location, levels = c("on CRAN", "not on CRAN"))) |> 
+  arrange(desc(tolower(package))) |> 
+  group_by(location, dep_type, category, name_type) |>
+  mutate(y = row_number())
+
+
+
+p1 <- plot_df |> 
+  filter(name_type == "starts with gg") |> 
+  ggplot(aes(x = location,
+             fill = dep_type)) +
+  geom_bar(position = "dodge") +
+  geom_text(aes(y = y, label = package),
+            position = position_dodge(width = .9),
+            vjust = 1,
+            size = 3) +
+  facet_wrap(~category) +
+  scale_fill_manual(name = NULL, values = c("#e1562c80", "#537eff80")) +
+  scale_y_continuous(breaks = scales::breaks_width(5),
+                     minor_breaks = NULL) +
+  labs(title = "Gallery packages that start with gg", 
+       x = NULL, y = "count") +
+  theme_minimal(16) +
+  guides(fill = "none")
+
+p2 <- plot_df |> 
+  filter(name_type == "other names") |> 
+  ggplot(aes(x = location,
+             fill = dep_type)) +
+  geom_bar(position = "dodge") +
+  geom_text(aes(y = y, label = package),
+            position = position_dodge(width = .9),
+            vjust = 1,
+            size = 3) +
+  facet_wrap(~category) +
+  scale_fill_manual(name = NULL, values = c("#e1562c80", "#537eff80", "#00cb8580")) +
+  scale_y_continuous(
+    breaks = scales::breaks_width(5),
+    minor_breaks = NULL
+  ) +
+  labs(title = "Gallery packages that don't start with gg", x = NULL, y = "count") +
+  theme_minimal(16) +
+  theme(legend.position = "bottom")
+
+p1 + p2 + plot_layout(ncol = 1, heights = c(4, 1))
+
+```
+
+
+
+### CRAN only, in grammar, doesn't start with gg
+
+### Examine a few of the packages
+
+```{r}
+# forgot to run set.seed b/c results don't match
+set.seed(1)
+cran_in_grammar <- all_pks |> filter(cran, !gallery, !starts_with_gg, category == "in grammar")
+idx <- sample(nrow(cran_in_grammar), 10)
+#cran_in_grammar$package[idx]
+```
+
+1. `mpower`: `scale_f`, `scale_sigma`
+
+Can't find in the code: https://github.com/phuchonguyen/mpower repo being indexed
+
+2. `heatwaveR`: `geom_flame`, `geom_lolli` 
+True geom extensions
+https://github.com/robwschlegel/heatwaveR/blob/master/R/geoms.R
+
+3. `add2ggplot`: adds five basic themes
+
+4. `tidydr`: adds two themes
+
+5. `sjPlot`: adds two scales, four themes
+
+6. `mosaic`: one theme
+
+7. `AcademicThemes`: color and fill scales 
+
+8. `precisely`: one theme
+
+9. `sgplot`: scales and theme
+
+10: `forestmodel`: theme
+
+(Not so promising...)
+
+### CRAN, not in grammar, not on gallery, doesn't start with gg
+
+```{r}
+# forgot to run set.seed b/c results don't match
+cran_other <- all_pks |> filter(cran, !gallery, !starts_with_gg, category == "other")
+
+cran_other |> count()
+
+#cran_other$package[idx]
+#
+# [1] "sectorgap"              "BMEmapping"            
+# [3] "processmapR"            "vmsae"                 
+# [5] "transformerForecasting" "pogit"                 
+# [7] "agrobox"                "UComp"                 
+# [9] "CIS.DGLM"               "tilemaps"  
+```
+
+1. `sectorgap` -- has plots, package not on GitHub
+
+2. `BMEmapping` -- wrappers for some basic plots: [https://github.com/KinsprideDuah/BMEmapping/blob/master/R/plot.BMEmapping.R](https://github.com/KinsprideDuah/BMEmapping/blob/master/R/plot.BMEmapping.R)
+
+### In grammar packages in total
+
+```{r}
+#| label: total-in-grammar
+all_pks |> filter(category == "in grammar") |> count()
+```
+
+### Proportion in grammar
+
+```{r}
+#| label: in-grammar-prop
+#| fig-height: 4.5
+plot_data <- all_pks |> select(-package) |> 
+  mutate(category = fct_rev(category)) |> 
+  mutate(location = case_when(
+    cran & gallery ~ "CRAN + gallery",
+    gallery ~ "gallery only",
+    cran ~ "CRAN only",
+    TRUE ~ "neither"
+  )) |> 
+  mutate(location = fct_relevel(location, "CRAN + gallery", "gallery only")) |> 
+  mutate(name = ifelse(starts_with_gg, "starts with gg/GG", "other"))
+
+totals <- plot_data |> 
+  group_by(location, name) |> 
+  count()
+
+ggplot(plot_data, aes(y = name, fill = category)) +
+  geom_bar(alpha = .75, position = "fill") +# +
+  geom_text(aes(label = paste0(after_stat(count), " ")),
+            stat = "count", position = "fill", size = 3,
+            hjust = 1) +
+  facet_wrap(~location, ncol = 1) +
+  scale_fill_manual(values = c("grey70", "#FDC301")) +
+  labs(title = 'Proportion of "in grammar" packages', subtitle = "(All import, depend on, or suggest ggplot2)", x = "proportion", y = "package name") +
+  guides(fill = guide_legend(reverse = TRUE)) + # +
+  theme_minimal(14) +
+  theme(legend.position = "bottom") 
+```
+
+```{r}
+#| label: in-grammar-prop-2
+#| fig-height: 4.5
+all_pks |> 
+  mutate(category = fct_rev(category)) |> 
+  mutate(name = ifelse(starts_with_gg, "starts with gg/GG", "other")) |> 
+  ggplot(aes(y = name, fill = category)) +
+  geom_bar(alpha = .75, position = "fill") +# +
+  geom_text(aes(label = paste0(after_stat(count), " ")),
+            stat = "count", position = "fill", size = 3,
+            hjust = 1) +
+  scale_fill_manual(values = c("grey70", "#FDC301")) +
+  labs(title = 'Proportion "in grammar" by package name', subtitle = "(All import, depend on, or suggest ggplot2)", x = "proportion", y = NULL) +
+  guides(fill = guide_legend(reverse = TRUE)) + # +
+  theme_minimal(14) +
+  theme(legend.position = "bottom") 
+
+```
+
+
+
+## Get components for gallery only in grammar
+
+```{r}
+# One more than in Venn diagram since ggplot2 is included
+combined_in_grammar <- rbind(in_grammar_cran |> 
+                               select(package, component, fname), in_grammar_gal_only)
+length(unique(combined_in_grammar$package))
+```
+
+
+```{r}
+#| label: grammatical-components
+#| fig-width: 9
+#| fig-height: 3
+component_overview <- combined_in_grammar |>
+  filter(package != "ggplot2") |> 
+  summarize(
+    packages = n_distinct(package),
+    functions = n(),
+    .by = component
+  ) |>
+  arrange(desc(functions))
+
+component_overview
+
+# scales::hue_pal()(7) not used 
+comp_colors <- c("#F8766D", "#C49A00", "#53B400", "#00C094", "#00B6EB", "#A58AFF", "#FB61D7")
+
+p1 <- component_overview |> 
+  ggplot(aes(x = functions, y = fct_reorder(component, functions))) +
+  geom_col(fill = "cornflowerblue") +
+  labs(title = "Extension Components", x = NULL, y = NULL)
+
+ggplot2_component_overview <- combined_in_grammar |>
+  filter(package == "ggplot2") |> 
+  summarize(
+    packages = n_distinct(package),
+    functions = n(),
+    .by = component
+  ) |>
+  arrange(desc(functions))
+
+p2 <- ggplot2_component_overview |> 
+  ggplot(aes(x = functions, y = fct_reorder(component, functions))) +
+  geom_col(fill = "cornflowerblue") +
+  labs(title = "ggplot2 Components", x = NULL, y = NULL)
+
+p1 + p2
+```
+
+```{r}
+#| label: components2
+#| fig-width: 9
+#| fig-height: 3
+comp_order <- component_overview |> 
+  arrange(functions) |> 
+  pull(component)
+p1 <- component_overview |> 
+  ggplot(aes(x = functions, y = fct_relevel(component, comp_order))) +
+  geom_col(fill = "cornflowerblue") +
+  labs(title = "extension packages", x = "number of functions", y = NULL) + 
+  theme(plot.title = element_text(size = 12, hjust = .5))
+
+p2 <- ggplot2_component_overview |> 
+  ggplot(aes(x = functions, y = fct_relevel(component, comp_order))) +
+  geom_col(fill = "cornflowerblue") +
+  scale_x_continuous(limits = c(0, 500), breaks = c(0, 500)) +
+  labs(title = "ggplot2", x = "number of functions", y = NULL) +
+  theme_minimal(12) + 
+  theme(plot.title = element_text(size = 12, hjust = .5))
+
+# p1 +
+#   (plot_spacer() / p2) +
+#   plot_layout(
+#     widths  = c(2.5, 1)
+#   )
+
+p1 + p2 +
+  plot_layout(
+    widths  = c(5, 1),
+    axis_titles = "collect"
+  ) 
+```
+
+```{r}
+#| label: components3
+#| fig-width: 9
+#| fig-height: 3
+comp_order <- component_overview |> 
+  arrange(functions) |> 
+  pull(component)
+
+plot_data <- rbind(component_overview |> 
+                     select(component, functions) |> 
+                     mutate(type = "extension packages"),
+                   ggplot2_component_overview |> 
+                     select(component, functions) |> 
+                     mutate(type = "ggplot2"))
+
+plot_data |> 
+  ggplot(aes(x = functions, y = fct_relevel(component, comp_order))) +
+  geom_col(fill = "cornflowerblue") +
+  facet_wrap(~type)
+
+```
+
+
+## Popular scale types
+
+```{r}
+#| label: scale-types
+#| fig-width: 6
+#| fig-height: 6
+#| out-width: 60%
+scale_breakdown <- combined_in_grammar |>
+  filter(component == "scale") |>
+  mutate(scale_type = str_extract(fname, "^scale_[^_]+_?")) |>
+  summarize(
+    functions = n(),
+    packages = n_distinct(package),
+    .by = scale_type
+  ) |>
+  arrange(desc(functions))
+
+scale_breakdown |> 
+  filter(functions > 10)
+
+sb <- scale_breakdown |> 
+  mutate(label = ifelse(packages > 50 | functions > 50, scale_type, "")) |> 
+  ggplot(aes(x = functions, y = packages, label = label)) +
+  geom_point(size = 1.5, stroke = 0, color = "cornflowerblue") +
+  geom_text(size = 3, nudge_x = -4, nudge_y = 2, hjust = 1) +
+  scale_y_continuous(limits = c(0, 150)) +
+  labs(x = "number of scale functions", y = "number of packages") +
+  theme_minimal(12) +
+  theme(panel.grid.minor = element_blank())
+sb
+```
+
+```{r}
+#| label: scale-types-2
+#| fig-width: 6
+#| fig-height: 6
+#| out-width: 60%
+scale_breakdown |> 
+  filter(packages < 50 & functions < 50) |> 
+  ggplot(aes(x = packages, y = functions, label = scale_type)) +
+  geom_point(size = 2, stroke = 0) +
+  geom_text(size = 3, nudge_x = .2, hjust = 0) +
+  scale_x_continuous(limits = c(0, 13))
+```
+
+
+
+```{r}
+#| label: less-popular-scale-types
+less_popular <- scale_breakdown |> 
+  filter(functions <= 10) |>
+  left_join(
+    in_grammar_cran |>
+      filter(component == "scale") |>
+      mutate(scale_type = str_extract(fname, "^scale_[^_]+")) |>
+      group_by(scale_type) |> 
+      summarize(
+        package_names = paste(unique(package), collapse = ", ")
+      )
+  ) |>
+  arrange(desc(functions))
+if (knitr::is_html_output()) {
+  DT::datatable(less_popular)
+} else {
+  knitr::kable(less_popular)
+}
+```
+
+## Components per package
+
+```{r}
+#| label: components-per-package
+components_per_package <- combined_in_grammar |>
+  filter(package != "ggplot2") |> 
+  distinct(package, component) |>
+  count(package, name = "components") |>
+  arrange(desc(components))
+
+components_per_package |>
+  count(components, name = "packages")
+
+cpp <- components_per_package |>
+  count(components, name = "packages") |>
+  ggplot(aes(x = factor(components), y = packages)) +
+  geom_col(fill = "cornflowerblue") +
+  scale_y_continuous(limits = c(0, 400)) +
+  labs(x = "component types", y = "number of packages") +
+  theme_minimal(12) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank())
+cpp
+```
+
+```{r}
+#| label: multiple
+#| fig-width: 9
+sb + cpp
+```
+
+
+### Packages with 7 components
+
+```{r}
+#| label: seven-components
+packages_with_7 <- components_per_package |>
+  filter(components == 7) |> pull(package)
+
+packages_with_7
+```
+
+### Packages with 6 components
+
+```{r}
+#| label: six-components
+packages_with_6 <- components_per_package |>
+  filter(components == 6) |> pull(package)
+
+packages_with_6
+```
+
+### Packages with 5 components
+
+```{r}
+#| label: five-components
+packages_with_5 <- components_per_package |>
+  filter(components == 5) |> pull(package)
+
+packages_with_5
+```
+
+### Packages with 4 components
+
+```{r}
+#| label: four-components
+packages_with_4 <- components_per_package |>
+  filter(components == 4) |> pull(package)
+
+packages_with_4
+```
+
+[Shiny app to explore components](https://joycerobbins.shinyapps.io/extensions-shiny/)
+
+## Functions per package
+
+```{r}
+#| label: func_per_pkg
+func_per_pkg <- combined_in_grammar |> 
+  group_by(package) |> 
+  summarize(num_functions = n())
+
+func_per_pkg |> 
+  group_by(num_functions) |> 
+  summarize(num_packages = n()) |>
+  ggplot(aes(num_packages, num_functions )) +
+  geom_point(size = 1, stroke = 0, alpha = .5, color = "red")
+```
+
+```{r}
+func_per_pkg |> 
+  filter(num_functions > 75) |> 
+  arrange(desc(num_functions))
+```
+

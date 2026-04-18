@@ -1,0 +1,27 @@
+- I. Introduction
+    - What is a **ggplot2** extension?
+    - Types of extensions
+        - "In grammar" extensions
+        - Complete plots
+        - Everything else
+    - History
+        - Overview
+        - Before **ggproto**
+- II. Categorization by theory - in grammar
+    - Get started: **ggproto**, the grid system, and the **ggplot2** building process {#sec-started}
+    - Extensions by components
+        - Stat
+        - Geom (1 TODOs) {#sec-geom}
+        - Position
+        - Scale
+        - Facet
+        - Coordinate 
+        - Theme
+    - Complete plots
+    - Everything else
+- III. Classification by field
+    - Healthcare
+    - Finance
+    - Interpretable Machine Learning
+- IV. Conclusion
+- V. References {.unnumbered}

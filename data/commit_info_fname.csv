@@ -1,0 +1,289 @@
+first_commit,author,message,url,file,fname,package
+2014-10-08,David Mills,initial commit,https://github.com/dvmlls/bdscale/commit/cb4ade7bd03453c4e790899ad8febb2784686ee8,R/scale_bd.R,scale_x_bd,bdscale
+2015-01-15,michbur,decode_ngrams becomes position_ngrams,https://github.com/michbur/biogram/commit/b844366208ae33d6ddf4ef00da6209f3803de9fd,R/position_ngrams.R,position_ngrams,biogram
+2015-04-22,Karl Broman,karl_theme now also as theme_karl,https://github.com/kbroman/broman/commit/acf8b91d26aa5a8e1b556f6939bf4be0447c45b4,R/theme_karl.R,theme_karl,broman
+2014-10-06,Claus Wilke,Things are starting to come together.,https://github.com/wilkelab/cowplot/commit/8c80505b38d45b89036edfbb835e80dd15a7a1da,R/cowplot.R,theme_cowplot,cowplot
+2014-10-06,Claus Wilke,Made quite some progress. Some things are working!,https://github.com/wilkelab/cowplot/commit/3f04914d558dfd94e339f7fd82bf58607ad81b79,R/cowplot.R,theme_nothing,cowplot
+2015-01-28,Tal Galili,Importing `theme_dendro` from the ggdendro package,https://github.com/talgalili/dendextend/commit/d4f65527311a4055bfe130a71474ea5b75d57488,R/ggdendro.R,theme_dendro,dendextend
+2008-02-09,hadley,Start of conversion to use ggplot2,https://github.com/ggobi/DescribeDisplay/commit/688eb626d58f56ec16f7b4a5b6b188312f24645b,R/geom-axis.r,geom_axis,DescribeDisplay
+2012-07-26,Jared Knowles,Add ggplot2 themes to the package,https://github.com/jknowles/eeptools/commit/4420da070285983781c8264ca332a060fe0b3647,R/theme_dpi.R,theme_dpi,eeptools
+2012-07-26,Jared Knowles,Add ggplot2 themes to the package,https://github.com/jknowles/eeptools/commit/4420da070285983781c8264ca332a060fe0b3647,R/theme_dpi_map.R,theme_dpi_map,eeptools
+2012-07-26,Jared Knowles,Add ggplot2 themes to the package,https://github.com/jknowles/eeptools/commit/4420da070285983781c8264ca332a060fe0b3647,R/theme_dpi_map2.R,theme_dpi_map2,eeptools
+2012-07-26,Jared Knowles,Add ggplot2 themes to the package,https://github.com/jknowles/eeptools/commit/4420da070285983781c8264ca332a060fe0b3647,R/theme_dpi_mapPNG.R,theme_dpi_mapPNG,eeptools
+2011-08-09,andrie.de.vries,Added ggdendrogram and theme_dendro.  Updated vignette and examples.,https://github.com/andrie/ggdendro/commit/18e65fddf20ebdb5012673a3e16e87a7f77d1e88,R/dendro_data.R,theme_dendro,ggdendro
+2012-03-15,David Kahle,legs,https://github.com/dkahle/ggmap/commit/d0b5bf3d81b06d761f9966820f45ba06c827cedf,R/route.R,geom_leg,ggmap
+2012-02-23,David Kahle,version 1.1,https://github.com/dkahle/ggmap/commit/ffbbd34311e9a94cef139504e201192bd03c6700,R/theme_inset.R,theme_inset,ggmap
+2011-11-29,David Kahle,new version,https://github.com/dkahle/ggmap/commit/02184e01a23e556129638ed1ef05829caa31c4ec,R/theme_nothing.R,theme_nothing,ggmap
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-hline.r,geom_abline,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_area,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-ribbon-.r,geom_bar,ggplot2
+2008-11-16,hadley,Add geom_bin2d,https://github.com/tidyverse/ggplot2/commit/52bedbc7c8ecf74e22fe06c4dc19bf1d60320cd5,R/xxx.r,geom_bin2d,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_blank,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-point-jitter.r,geom_boxplot,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-contour.r,geom_contour,ggplot2
+2015-06-10,hadley,Add geom_count as alias to stat_sum.,https://github.com/tidyverse/ggplot2/commit/7b0f4a7a68719b35611d31592a6586bdc4d5b3bc,R/geom-point-count.r,geom_count,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_crossbar,ggplot2
+2015-04-25,veraanadi,Added new function geom_curve,https://github.com/tidyverse/ggplot2/commit/b81d4105cfca2bde3409266a8b7a5128d9caa15c,R/geom-curve.r,geom_curve,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_density,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-contour.r,geom_density2d,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_density_2d,ggplot2
+2011-12-08,Winston Chang,Added Wilkinson-style dot plot.,https://github.com/tidyverse/ggplot2/commit/1457979c53b1c9282e328159cdca014a8f56a81c,R/geom-dotplot.r,geom_dotplot,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_errorbar,ggplot2
+2009-03-01,hadley,Horizontal error bars,https://github.com/tidyverse/ggplot2/commit/b76655d1332a89e1ebee9639ed2e4dc6cc86a971,R/xxx.r,geom_errorbarh,ggplot2
+2008-10-08,hadley,Add a frequency polygon primitive,https://github.com/tidyverse/ggplot2/commit/89437837c35ba9997c86c7b29a432ebabde16566,R/xxx.r,geom_freqpoly,ggplot2
+2008-11-19,hadley,Flesh out 2d binning documentation,https://github.com/tidyverse/ggplot2/commit/924335c2cadb69513c3d1ae8279ebee7cd5f1ee4,R/xxx.r,geom_hex,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-ribbon-density.r,geom_histogram,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-abline.r,geom_hline,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-interval-boxplot.r,geom_jitter,ggplot2
+2015-07-24,hadley,Implement geom_label. Closes #1039,https://github.com/tidyverse/ggplot2/commit/fb2c4e9c70fee1018c7679c22d9665e31a2b672e,R/geom-label.R,geom_label,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-.r,geom_line,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-ribbon-.r,geom_linerange,ggplot2
+2011-12-01,hadley,First stab at geom_map,https://github.com/tidyverse/ggplot2/commit/15896d2cd5529c3a9f0f0ecc81ced81924b537d4,R/geom-map.r,geom_map,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-line.r,geom_path,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-point-jitter.r,geom_point,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_pointrange,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-.r,geom_polygon,ggplot2
+2015-07-21,hadley,Deprecate stat and position arguments to qplot.,https://github.com/tidyverse/ggplot2/commit/ec29d6ea336f3a8487f0a827becfaf869aaaf8f7,R/stat-qq.r,geom_qq,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_quantile,ggplot2
+2011-12-01,hadley,Basic implementation of geom_raster,https://github.com/tidyverse/ggplot2/commit/8578fd05233885ede2fe8c3cd173c124c3a6cc6d,R/geom-raster.r,geom_raster,ggplot2
+2008-05-01,hadley,Improvments to qplot,https://github.com/tidyverse/ggplot2/commit/e70db60060686da90639832d620556026662c643,R/xxx.r,geom_rect,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-line.r,geom_ribbon,ggplot2
+2008-01-30,hadley,Add geom rug,https://github.com/tidyverse/ggplot2/commit/2db9689cf31f4c6d372ca7fc9f20894afb5de0fa,R/xxx.r,geom_rug,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_segment,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_smooth,ggplot2
+2015-08-27,hadley,Change stat_spoke to geom_spoke,https://github.com/tidyverse/ggplot2/commit/a9766e2d2b3a003e7ec5c1431ae3653f776087eb,R/geom-spoke.r,geom_spoke,ggplot2
+2007-12-09,hadley,Add step function.  Fix nagging bug in geom_path,https://github.com/tidyverse/ggplot2/commit/4ee40d5c8800f6ce692f94b56cf9f7ccaf798cf1,R/xxx.r,geom_step,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_text,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,geom_tile,ggplot2
+2011-12-08,Winston Chang,Added geom_violin and stat_ydensity for violin plots.,https://github.com/tidyverse/ggplot2/commit/b926fc63278e69ab40309caa5205ec24fb359edc,R/geom-violin.r,geom_violin,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-abline.r,geom_vline,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/stat-density.r,stat_bin,ggplot2
+2008-10-09,hadley,Add stat_bin2d,https://github.com/tidyverse/ggplot2/commit/85381da648dbd9cb1481f1ce25f6ba39ff718567,R/xxx.r,stat_bin2d,ggplot2
+2015-08-19,hadley,Rename 2d binning functions. #1274,https://github.com/tidyverse/ggplot2/commit/3c19a96a70c4c2595640fa5d8f7b39c81b72905b,R/stat-bin2d.r,stat_bin_2d,ggplot2
+2015-08-19,hadley,Rename 2d binning functions. #1274,https://github.com/tidyverse/ggplot2/commit/3c19a96a70c4c2595640fa5d8f7b39c81b72905b,R/stat-binhex.r,stat_bin_hex,ggplot2
+2008-10-09,hadley,Rename to binhex,https://github.com/tidyverse/ggplot2/commit/e11ca48ce2d1750b81eecb7126ab3aaafe6d9fba,R/xxx.r,stat_binhex,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_boxplot,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_contour,ggplot2
+2015-09-25,Winston Chang,Rename stat_bar to stat_count,https://github.com/tidyverse/ggplot2/commit/5ce5fd88a32c1a481d7ce0315ed54dcdbfe12ca0,R/geom-bar.r,stat_count,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_density,ggplot2
+2008-09-11,hadley,Use density2d consistently.   * in geom_density2d and stat_density2d   * also pull out geom_density2d into own file,https://github.com/tidyverse/ggplot2/commit/18cd5f1ea4a5b10c1c9d37e82c441380c3730a95,R/xxx.r,stat_density2d,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_density_2d,ggplot2
+2012-04-20,Kohske Takahashi at Haruna,First commit of stat-ecdf (ref #508).,https://github.com/tidyverse/ggplot2/commit/646e5ed0fb0e9395b2c0c5beae539a2cf0123248,R/stat-ecdf.r,stat_ecdf,ggplot2
+2013-12-02,Josef Fruehwald,added stat_ellipse,https://github.com/tidyverse/ggplot2/commit/008018cce9a5063efb2eaa9cb917850a3ee762ea,R/stat-ellipse.R,stat_ellipse,ggplot2
+2008-01-30,hadley,ggplot equivalent to curve,https://github.com/tidyverse/ggplot2/commit/d9b2e981cb5b20d7d40a1933356edb3989949643,R/xxx.r,stat_function,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_identity,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_qq,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-interval-boxplot.r,stat_quantile,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-abline.r,stat_smooth,ggplot2
+2008-01-30,hadley,Add stat_spoke,https://github.com/tidyverse/ggplot2/commit/8c22c44db48694aab6cb2a5cde91e64e90f3bf6b,R/xxx.r,stat_spoke,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-path-contour.r,stat_sum,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_summary,ggplot2
+2011-12-09,Kohske Takahashi @ jurina,2d-summary: change the function names and pass ... to fun,https://github.com/tidyverse/ggplot2/commit/f81c948b9df861f168e9e16d330c2ce7a25d018c,R/stat-summary-2d.r,stat_summary2d,ggplot2
+2015-07-29,hadley,Rename stat_summary2d to stat_summary_2d,https://github.com/tidyverse/ggplot2/commit/52ed3e005ad9f6a46c68207d9b2a79e4bdf2fa4d,R/stat-summary-2d.r,stat_summary_2d,ggplot2
+2015-08-19,hadley,Implement stat_summary_bin.,https://github.com/tidyverse/ggplot2/commit/5bb7c6eb74ee1e5a78c59caa6cf756009e8f6c7e,R/stat-summary-bin.R,stat_summary_bin,ggplot2
+2011-12-09,Kohske Takahashi @ jurina,2d-summary: change the function names and pass ... to fun,https://github.com/tidyverse/ggplot2/commit/f81c948b9df861f168e9e16d330c2ce7a25d018c,R/stat-summary-hex.r,stat_summary_hex,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,stat_unique,ggplot2
+2011-12-08,Winston Chang,Added geom_violin and stat_ydensity for violin plots.,https://github.com/tidyverse/ggplot2/commit/b926fc63278e69ab40309caa5205ec24fb359edc,R/stat-ydensity.r,stat_ydensity,ggplot2
+2009-02-28,hadley,New aesthetic alpha.,https://github.com/tidyverse/ggplot2/commit/36d5ad2e2a0a3d9df2c527ddfa7452ed030beb7d,R/xxx.r,scale_alpha,ggplot2
+2009-12-09,hadley,Add scale_alpha_continuous,https://github.com/tidyverse/ggplot2/commit/aebe355dbc80d7eeb940eb3794ec621a305b9d11,R/xxx.r,scale_alpha_continuous,ggplot2
+2010-12-27,hadley,Major revamp of scales to use new scales package.,https://github.com/tidyverse/ggplot2/commit/b7d7bfc2a255e20c6517b45225de773f8950acf3,R/scale-alpha.r,scale_alpha_discrete,ggplot2
+2010-12-23,hadley,Update documentation,https://github.com/tidyverse/ggplot2/commit/e3c9661638da01a12c45b3966e530a84976c8479,R/xxx.r,scale_alpha_identity,ggplot2
+2011-05-16,hadley,Export all scales,https://github.com/tidyverse/ggplot2/commit/30f634b6f1155f6162d36890494b45f060628d65,R/scale-manual.r,scale_alpha_manual,ggplot2
+2009-02-28,hadley,More American spellings,https://github.com/tidyverse/ggplot2/commit/c37a174c729122a5830213b744edfaeb0f937aed,R/zxx.r,scale_color_brewer,ggplot2
+2010-06-29,hadley,Improve aliases,https://github.com/tidyverse/ggplot2/commit/fb37ebe16812ab5045aefb367fb45d84bb812109,R/zxx.r,scale_color_continuous,ggplot2
+2010-06-29,hadley,Improve aliases,https://github.com/tidyverse/ggplot2/commit/fb37ebe16812ab5045aefb367fb45d84bb812109,R/zxx.r,scale_color_discrete,ggplot2
+2012-06-10,Jean-Olivier Irisson,Change name from brewerc to distiller,https://github.com/tidyverse/ggplot2/commit/d107718e40d150e992035a0f3d2ee2d501da2081,R/zxx.r,scale_color_distiller,ggplot2
+2009-02-28,hadley,More American spellings,https://github.com/tidyverse/ggplot2/commit/c37a174c729122a5830213b744edfaeb0f937aed,R/zxx.r,scale_color_gradient,ggplot2
+2009-02-28,hadley,More American spellings,https://github.com/tidyverse/ggplot2/commit/c37a174c729122a5830213b744edfaeb0f937aed,R/zxx.r,scale_color_gradient2,ggplot2
+2009-02-28,hadley,More American spellings,https://github.com/tidyverse/ggplot2/commit/c37a174c729122a5830213b744edfaeb0f937aed,R/zxx.r,scale_color_gradientn,ggplot2
+2010-06-29,hadley,Improve aliases,https://github.com/tidyverse/ggplot2/commit/fb37ebe16812ab5045aefb367fb45d84bb812109,R/zxx.r,scale_color_grey,ggplot2
+2009-02-28,hadley,More American spellings,https://github.com/tidyverse/ggplot2/commit/c37a174c729122a5830213b744edfaeb0f937aed,R/zxx.r,scale_color_hue,ggplot2
+2010-06-29,hadley,Improve aliases,https://github.com/tidyverse/ggplot2/commit/fb37ebe16812ab5045aefb367fb45d84bb812109,R/zxx.r,scale_color_identity,ggplot2
+2010-06-29,hadley,Improve aliases,https://github.com/tidyverse/ggplot2/commit/fb37ebe16812ab5045aefb367fb45d84bb812109,R/zxx.r,scale_color_manual,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_brewer,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_continuous,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_discrete,ggplot2
+2012-06-10,Jean-Olivier Irisson,Change name from brewerc to distiller,https://github.com/tidyverse/ggplot2/commit/d107718e40d150e992035a0f3d2ee2d501da2081,R/scale-brewer.r,scale_colour_distiller,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_gradient,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_gradient2,ggplot2
+2008-06-13,hadley,Create n gradient colour scale,https://github.com/tidyverse/ggplot2/commit/8ba2e305162fa96075a7e87f9650afde48f4c548,R/xxx.r,scale_colour_gradientn,ggplot2
+2008-01-06,hadley,Add grey scale,https://github.com/tidyverse/ggplot2/commit/f93a089578a7cd1fa2b76b2b17f9157fbb658338,R/xxx.r,scale_colour_grey,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_hue,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_colour_identity,ggplot2
+2008-01-03,hadley,Improving documentation,https://github.com/tidyverse/ggplot2/commit/aea9a3519102e81b1b8cbe25d97ca281357fb85c,R/xxx.r,scale_colour_manual,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_brewer,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_continuous,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_discrete,ggplot2
+2012-06-10,Jean-Olivier Irisson,Change name from brewerc to distiller,https://github.com/tidyverse/ggplot2/commit/d107718e40d150e992035a0f3d2ee2d501da2081,R/scale-brewer.r,scale_fill_distiller,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_gradient,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_gradient2,ggplot2
+2008-06-13,hadley,Create n gradient colour scale,https://github.com/tidyverse/ggplot2/commit/8ba2e305162fa96075a7e87f9650afde48f4c548,R/xxx.r,scale_fill_gradientn,ggplot2
+2008-01-06,hadley,Add grey scale,https://github.com/tidyverse/ggplot2/commit/f93a089578a7cd1fa2b76b2b17f9157fbb658338,R/xxx.r,scale_fill_grey,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_hue,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_fill_identity,ggplot2
+2008-01-03,hadley,Improving documentation,https://github.com/tidyverse/ggplot2/commit/aea9a3519102e81b1b8cbe25d97ca281357fb85c,R/xxx.r,scale_fill_manual,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_linetype,ggplot2
+2010-12-27,hadley,Major revamp of scales to use new scales package.,https://github.com/tidyverse/ggplot2/commit/b7d7bfc2a255e20c6517b45225de773f8950acf3,R/scale-linetype.r,scale_linetype_continuous,ggplot2
+2009-12-09,hadley,Add scale_linetype_discrete,https://github.com/tidyverse/ggplot2/commit/fded552f8234eda98867e6062c2aa3fb7ebec2f7,R/xxx.r,scale_linetype_discrete,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_linetype_identity,ggplot2
+2008-01-03,hadley,Improving documentation,https://github.com/tidyverse/ggplot2/commit/aea9a3519102e81b1b8cbe25d97ca281357fb85c,R/xxx.r,scale_linetype_manual,ggplot2
+2015-06-10,hadley,"Map size to area, not radius",https://github.com/tidyverse/ggplot2/commit/656ebfb200423b876430a78adf827384098afa95,R/scale-size.r,scale_radius,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_shape,ggplot2
+2010-12-27,hadley,Major revamp of scales to use new scales package.,https://github.com/tidyverse/ggplot2/commit/b7d7bfc2a255e20c6517b45225de773f8950acf3,R/scale-shape.r,scale_shape_continuous,ggplot2
+2009-12-09,hadley,Make shape and size scales work like everything else,https://github.com/tidyverse/ggplot2/commit/00d01986e0dadd98ee0a9dc6400ece7c41be66f3,R/xxx.r,scale_shape_discrete,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_shape_identity,ggplot2
+2008-01-03,hadley,Improving documentation,https://github.com/tidyverse/ggplot2/commit/aea9a3519102e81b1b8cbe25d97ca281357fb85c,R/xxx.r,scale_shape_manual,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_size,ggplot2
+2012-09-09,Winston Chang,scale_size_area: default to area proportional to data value,https://github.com/tidyverse/ggplot2/commit/72d15fc057aec4050ac04e8991970168c84d5e9c,R/scale-size.r,scale_size_area,ggplot2
+2009-12-09,hadley,Make shape and size scales work like everything else,https://github.com/tidyverse/ggplot2/commit/00d01986e0dadd98ee0a9dc6400ece7c41be66f3,R/xxx.r,scale_size_continuous,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_size_discrete,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_size_identity,ggplot2
+2008-01-03,hadley,Improving documentation,https://github.com/tidyverse/ggplot2/commit/aea9a3519102e81b1b8cbe25d97ca281357fb85c,R/xxx.r,scale_size_manual,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_x_continuous,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_x_date,ggplot2
+2008-11-28,hadley,scale_datetime,https://github.com/tidyverse/ggplot2/commit/2b8d6e4dcc60f28df8fcea87ffbc85dca54a4ce7,R/xxx.r,scale_x_datetime,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_x_discrete,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_x_log10,ggplot2
+2008-01-03,hadley,"Adapt stat_sum to use weights.  Further work on documentation, including link to online form",https://github.com/tidyverse/ggplot2/commit/995ce826903acfb3a75dffec97cb55c6f6377c00,R/xxx.r,scale_x_reverse,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_x_sqrt,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_y_continuous,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_y_date,ggplot2
+2008-11-28,hadley,scale_datetime,https://github.com/tidyverse/ggplot2/commit/2b8d6e4dcc60f28df8fcea87ffbc85dca54a4ce7,R/xxx.r,scale_y_datetime,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_y_discrete,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_y_log10,ggplot2
+2008-01-03,hadley,"Adapt stat_sum to use weights.  Further work on documentation, including link to online form",https://github.com/tidyverse/ggplot2/commit/995ce826903acfb3a75dffec97cb55c6f6377c00,R/xxx.r,scale_y_reverse,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,scale_y_sqrt,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_cartesian,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_equal,ggplot2
+2010-06-22,hadley,Finish off coord fixed,https://github.com/tidyverse/ggplot2/commit/6ab3e74e55205bba568c62fcae3da5708ba488ab,R/xxx.r,coord_fixed,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_flip,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_map,ggplot2
+2011-05-20,hadley,Convert coord to S3,https://github.com/tidyverse/ggplot2/commit/6ba21aee4e99f6c1888d7c8732bbf5257749b160,R/coord-munch.r,coord_munch,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_polar,ggplot2
+2013-04-29,Jean-Olivier Irisson,Quick approximation for map projections,https://github.com/tidyverse/ggplot2/commit/7637548616f7fdf1a20a8239c9b0b91e5458595d,R/coord-quickmap.R,coord_quickmap,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,coord_trans,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,facet_grid,ggplot2
+2011-05-18,hadley,Minor patches,https://github.com/tidyverse/ggplot2/commit/ed606498f8470a9ff94ecab8709a738c30082b08,R/xxx.r,facet_null,ggplot2
+2008-10-10,hadley,"Basic wrapping working, sans labels",https://github.com/tidyverse/ggplot2/commit/d463088cefde76910537a3a6311c9c222b63f21b,R/xxx.r,facet_wrap,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/options.r,theme_bw,ggplot2
+2012-10-23,Winston Chang,Add theme_classic,https://github.com/tidyverse/ggplot2/commit/114b93f13c7f083de024f44460191dccb20c9b06,R/theme-defaults.r,theme_classic,ggplot2
+2014-10-06,Jean-Olivier Irisson,Dark theme,https://github.com/tidyverse/ggplot2/commit/0471bfd7b95be9bd83adb843f558d276edeff569,R/theme-defaults.r,theme_dark,ggplot2
+2008-07-03,hadley,Rewriting of options/theming defaults system,https://github.com/tidyverse/ggplot2/commit/5461c7f96fff53b7c7117c5175ebeca3ae01d512,R/theme.r,theme_get,ggplot2
+2008-07-03,hadley,Rewriting of options/theming defaults system,https://github.com/tidyverse/ggplot2/commit/5461c7f96fff53b7c7117c5175ebeca3ae01d512,R/theme-defaults.r,theme_gray,ggplot2
+2008-11-05,hadley,theme_grey(),https://github.com/tidyverse/ggplot2/commit/fec49b4c148ea74662bdd059847e11add4728659,R/theme-defaults.r,theme_grey,ggplot2
+2014-02-27,Jean-Olivier Irisson,Do not overwrite theme_bw and change names,https://github.com/tidyverse/ggplot2/commit/75545023e444a3cd8f34094a1bd97a4e883c0e90,R/theme-defaults.r,theme_light,ggplot2
+2014-02-27,Jean-Olivier Irisson,Do not overwrite theme_bw and change names,https://github.com/tidyverse/ggplot2/commit/75545023e444a3cd8f34094a1bd97a4e883c0e90,R/theme-defaults.r,theme_linedraw,ggplot2
+2012-08-07,baptiste,Update R/theme-defaults.r,https://github.com/tidyverse/ggplot2/commit/edba473aebd47bf94df23e8423ac2df2010ae0f5,R/theme-defaults.r,theme_minimal,ggplot2
+2008-07-03,hadley,Rewriting of options/theming defaults system,https://github.com/tidyverse/ggplot2/commit/5461c7f96fff53b7c7117c5175ebeca3ae01d512,R/theme.r,theme_set,ggplot2
+2008-07-03,hadley,Rewriting of options/theming defaults system,https://github.com/tidyverse/ggplot2/commit/5461c7f96fff53b7c7117c5175ebeca3ae01d512,R/theme.r,theme_update,ggplot2
+2014-06-17,Jean-Olivier Irisson,"New theme_void(), completely empty",https://github.com/tidyverse/ggplot2/commit/310e502630f517f2945819d29f6ce9a0f4c53859,R/theme-defaults.r,theme_void,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,position_dodge,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,position_fill,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,position_identity,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/geom-point-jitter.r,position_jitter,ggplot2
+2014-03-11,Kevin Ushey,Add initial stab at position_jitterdodge,https://github.com/tidyverse/ggplot2/commit/5e640a29ceef3dc43a365d22ae65124e6a5ae3e7,R/position-jitterdodge.R,position_jitterdodge,ggplot2
+2015-06-10,hadley,Implement position_nudge. Fixes #1109,https://github.com/tidyverse/ggplot2/commit/26776c329703fc5ccbca9977ec6ce751e92e4203,R/position-nudge.R,position_nudge,ggplot2
+2007-11-06,hadley,Add ggplot,https://github.com/tidyverse/ggplot2/commit/6198457400c66d0774006c75353a1e7f1dd2806a,R/xxx.r,position_stack,ggplot2
+2015-09-01,gibonet,Version 0.0.3.9000,https://github.com/gibonet/ggswissmaps/commit/eb18b8fc28efbd7077191342641df718a14d2754,R/ggswissmaps_funs.R,theme_white_f,ggswissmaps
+2012-09-09,Jeff Arnold,rename geom_range_frame to geom_rangeframe for consistency with ggplot2 naming conventions,https://github.com/jrnold/ggthemes/commit/fd2868aeb8ffa9d4ffa7f0df7bc4ee84ce41f1d5,R/tufte.R,geom_rangeframe,ggthemes
+2012-09-09,Jeff Arnold,added stat_fivenumber and geom_tufteboxplot,https://github.com/jrnold/ggthemes/commit/8e348c89f1c321aa0406e26ac068d4cc35c5a919,R/tufte.R,geom_tufteboxplot,ggthemes
+2012-09-09,Jeff Arnold,added stat_fivenumber and geom_tufteboxplot,https://github.com/jrnold/ggthemes/commit/8e348c89f1c321aa0406e26ac068d4cc35c5a919,R/tufte.R,stat_fivenumber,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/calc.R,scale_color_calc,ggthemes
+2012-12-20,Jeff Arnold,added colorblind palette and scales,https://github.com/jrnold/ggthemes/commit/4f67ba5aa6d8cc30c9af831cb7b5a52391b32a6d,R/colorblind.R,scale_color_colorblind,ggthemes
+2013-03-28,Jeff Arnold,added tableau diverging colour scales,https://github.com/jrnold/ggthemes/commit/a21fe419c425e3fc663930a8e6ea36bc7c4f616a,R/tableau.R,scale_color_continuous_tableau,ggthemes
+2012-09-07,Jeff Arnold,added economist color palettes,https://github.com/jrnold/ggthemes/commit/888117fda62619a3b150841d3948018ffc425708,R/economist.R,scale_color_economist,ggthemes
+2012-12-18,Jeff Arnold,consolidate excel related functions,https://github.com/jrnold/ggthemes/commit/ce86e5c3f297adabd31f159958d3bd7d04862486,R/excel.R,scale_color_excel,ggthemes
+2012-09-12,Jeff Arnold,"added color palettes from Stephen Few ""Practical Rules for Using Color in Charts""",https://github.com/jrnold/ggthemes/commit/e3a82a6aceaa6e2fc6d11c443c957490cedc73bf,R/misc.R,scale_color_few,ggthemes
+2014-05-04,Jeff Arnold,added fivethirtyeight themes and scales,https://github.com/jrnold/ggthemes/commit/e5275ebcb5ac47db66b1ced8290a7247062c375f,R/fivethirtyeight.R,scale_color_fivethirtyeight,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/gdocs.R,scale_color_gdocs,ggthemes
+2013-03-28,Jeff Arnold,added tableau diverging colour scales,https://github.com/jrnold/ggthemes/commit/a21fe419c425e3fc663930a8e6ea36bc7c4f616a,R/tableau.R,scale_color_gradient2_tableau,ggthemes
+2013-03-28,Jeff Arnold,added tableau diverging colour scales,https://github.com/jrnold/ggthemes/commit/a21fe419c425e3fc663930a8e6ea36bc7c4f616a,R/tableau.R,scale_color_gradient_tableau,ggthemes
+2014-12-17,Joshua,adding hcs themes,https://github.com/jrnold/ggthemes/commit/f07e32af50c33dd30694692f7064dc99ab5932cb,R/hc.R,scale_color_hc,ggthemes
+2014-09-21,Gergely Daróczi,add color palette,https://github.com/jrnold/ggthemes/commit/89a23cea989aeab6727c4639ba4e8d97984d97b6,R/pander.R,scale_color_pander,ggthemes
+2012-09-07,Jeff Arnold,added economist color palettes,https://github.com/jrnold/ggthemes/commit/888117fda62619a3b150841d3948018ffc425708,R/solarized.R,scale_color_solarized,ggthemes
+2012-09-07,Jeff Arnold,added economist color palettes,https://github.com/jrnold/ggthemes/commit/888117fda62619a3b150841d3948018ffc425708,R/stata.R,scale_color_stata,ggthemes
+2012-09-11,Jeff Arnold,added tableau themes,https://github.com/jrnold/ggthemes/commit/580a660b3a36fc4d9d2b86df72fb901c4e93625d,R/tableau.R,scale_color_tableau,ggthemes
+2012-11-24,Jeff Arnold,"update documentation of theme_wsj, wsj_pal, and scale_*_wsj",https://github.com/jrnold/ggthemes/commit/b8eb1432381715679f347fef4278e7b1be0e361b,R/theme-wsj.R,scale_color_wsj,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/calc.R,scale_colour_calc,ggthemes
+2012-12-20,Jeff Arnold,added colorblind palette and scales,https://github.com/jrnold/ggthemes/commit/4f67ba5aa6d8cc30c9af831cb7b5a52391b32a6d,R/colorblind.R,scale_colour_colorblind,ggthemes
+2012-09-06,Jeff Arnold,initial commit,https://github.com/jrnold/ggthemes/commit/1ff019d8e343f3995cc2ec1bc787f76b398c6ea9,R/economist.R,scale_colour_economist,ggthemes
+2012-12-18,Jeff Arnold,consolidate excel related functions,https://github.com/jrnold/ggthemes/commit/ce86e5c3f297adabd31f159958d3bd7d04862486,R/excel.R,scale_colour_excel,ggthemes
+2012-09-12,Jeff Arnold,"added color palettes from Stephen Few ""Practical Rules for Using Color in Charts""",https://github.com/jrnold/ggthemes/commit/e3a82a6aceaa6e2fc6d11c443c957490cedc73bf,R/misc.R,scale_colour_few,ggthemes
+2014-05-04,Jeff Arnold,added fivethirtyeight themes and scales,https://github.com/jrnold/ggthemes/commit/e5275ebcb5ac47db66b1ced8290a7247062c375f,R/fivethirtyeight.R,scale_colour_fivethirtyeight,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/gdocs.R,scale_colour_gdocs,ggthemes
+2013-03-28,Jeff Arnold,added tableau diverging colour scales,https://github.com/jrnold/ggthemes/commit/a21fe419c425e3fc663930a8e6ea36bc7c4f616a,R/tableau.R,scale_colour_gradient2_tableau,ggthemes
+2013-03-28,Jeff Arnold,added tableau sequential continuous palettes,https://github.com/jrnold/ggthemes/commit/7dcd0fa20f1b5d7da385b3ddf71b6357ea802908,R/tableau.R,scale_colour_gradient_tableau,ggthemes
+2014-12-17,Joshua,adding hcs themes,https://github.com/jrnold/ggthemes/commit/f07e32af50c33dd30694692f7064dc99ab5932cb,R/hc.R,scale_colour_hc,ggthemes
+2014-09-21,Gergely Daróczi,add color palette,https://github.com/jrnold/ggthemes/commit/89a23cea989aeab6727c4639ba4e8d97984d97b6,R/pander.R,scale_colour_pander,ggthemes
+2012-09-07,Jeff Arnold,"added solarized theme, palette, and color scales",https://github.com/jrnold/ggthemes/commit/2676fc411458a1e6e85e485bacbc3f4e85dc132b,R/solarized.R,scale_colour_solarized,ggthemes
+2012-09-07,Jeff Arnold,added economist color palettes,https://github.com/jrnold/ggthemes/commit/888117fda62619a3b150841d3948018ffc425708,R/stata.R,scale_colour_stata,ggthemes
+2012-09-11,Jeff Arnold,added tableau themes,https://github.com/jrnold/ggthemes/commit/580a660b3a36fc4d9d2b86df72fb901c4e93625d,R/tableau.R,scale_colour_tableau,ggthemes
+2012-11-24,Jeff Arnold,"update documentation of theme_wsj, wsj_pal, and scale_*_wsj",https://github.com/jrnold/ggthemes/commit/b8eb1432381715679f347fef4278e7b1be0e361b,R/theme-wsj.R,scale_colour_wsj,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/calc.R,scale_fill_calc,ggthemes
+2012-12-20,Jeff Arnold,added colorblind palette and scales,https://github.com/jrnold/ggthemes/commit/4f67ba5aa6d8cc30c9af831cb7b5a52391b32a6d,R/colorblind.R,scale_fill_colorblind,ggthemes
+2014-09-18,Bo Werth,add scale_fill functions,https://github.com/jrnold/ggthemes/commit/10a169dba7acd9463503a5c381341320c237c142,R/tableau.R,scale_fill_continuous_tableau,ggthemes
+2012-09-06,Jeff Arnold,initial commit,https://github.com/jrnold/ggthemes/commit/1ff019d8e343f3995cc2ec1bc787f76b398c6ea9,R/economist.R,scale_fill_economist,ggthemes
+2012-12-18,Jeff Arnold,consolidate excel related functions,https://github.com/jrnold/ggthemes/commit/ce86e5c3f297adabd31f159958d3bd7d04862486,R/excel.R,scale_fill_excel,ggthemes
+2012-09-12,Jeff Arnold,"added color palettes from Stephen Few ""Practical Rules for Using Color in Charts""",https://github.com/jrnold/ggthemes/commit/e3a82a6aceaa6e2fc6d11c443c957490cedc73bf,R/misc.R,scale_fill_few,ggthemes
+2014-09-18,Bo Werth,add scale_fill functions,https://github.com/jrnold/ggthemes/commit/10a169dba7acd9463503a5c381341320c237c142,R/fivethirtyeight.R,scale_fill_fivethirtyeight,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/gdocs.R,scale_fill_gdocs,ggthemes
+2013-03-28,Jeff Arnold,added tableau diverging colour scales,https://github.com/jrnold/ggthemes/commit/a21fe419c425e3fc663930a8e6ea36bc7c4f616a,R/tableau.R,scale_fill_gradient2_tableau,ggthemes
+2013-03-28,Jeff Arnold,added tableau sequential continuous palettes,https://github.com/jrnold/ggthemes/commit/7dcd0fa20f1b5d7da385b3ddf71b6357ea802908,R/tableau.R,scale_fill_gradient_tableau,ggthemes
+2014-12-17,Joshua,adding hcs themes,https://github.com/jrnold/ggthemes/commit/f07e32af50c33dd30694692f7064dc99ab5932cb,R/hc.R,scale_fill_hc,ggthemes
+2014-09-21,Gergely Daróczi,add color palette,https://github.com/jrnold/ggthemes/commit/89a23cea989aeab6727c4639ba4e8d97984d97b6,R/pander.R,scale_fill_pander,ggthemes
+2012-09-07,Jeff Arnold,"added solarized theme, palette, and color scales",https://github.com/jrnold/ggthemes/commit/2676fc411458a1e6e85e485bacbc3f4e85dc132b,R/solarized.R,scale_fill_solarized,ggthemes
+2012-09-07,Jeff Arnold,added economist color palettes,https://github.com/jrnold/ggthemes/commit/888117fda62619a3b150841d3948018ffc425708,R/stata.R,scale_fill_stata,ggthemes
+2012-09-11,Jeff Arnold,added tableau themes,https://github.com/jrnold/ggthemes/commit/580a660b3a36fc4d9d2b86df72fb901c4e93625d,R/tableau.R,scale_fill_tableau,ggthemes
+2012-11-24,Jeff Arnold,"update documentation of theme_wsj, wsj_pal, and scale_*_wsj",https://github.com/jrnold/ggthemes/commit/b8eb1432381715679f347fef4278e7b1be0e361b,R/theme-wsj.R,scale_fill_wsj,ggthemes
+2012-09-09,Jeff Arnold,added stata shapes and linetypes,https://github.com/jrnold/ggthemes/commit/91c9e6d7ebe82ed038cecf18d304eca27bd1a960,R/stata.R,scale_linetype_stata,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/calc.R,scale_shape_calc,ggthemes
+2012-09-09,Jeff Arnold,updated docs,https://github.com/jrnold/ggthemes/commit/16ed1304d6f73fc1586906e52bffad774a3a63e7,R/shapes.R,scale_shape_circlefill,ggthemes
+2012-09-06,Jeff Arnold,"new shape scales, pass R CMD check",https://github.com/jrnold/ggthemes/commit/d60ded841ea356e1680fe7ae39406da81c27660f,R/shapes.R,scale_shape_cleveland,ggthemes
+2012-09-09,Jeff Arnold,added stata shapes and linetypes,https://github.com/jrnold/ggthemes/commit/91c9e6d7ebe82ed038cecf18d304eca27bd1a960,R/stata.R,scale_shape_stata,ggthemes
+2012-09-11,Jeff Arnold,added tableau themes,https://github.com/jrnold/ggthemes/commit/580a660b3a36fc4d9d2b86df72fb901c4e93625d,R/tableau.R,scale_shape_tableau,ggthemes
+2012-09-09,Jeff Arnold,added shape scales from Tremmel (1995) and a filled circle scale,https://github.com/jrnold/ggthemes/commit/7ba56b4df847ba7f0ca29fb8393cf5fe8a103741,R/shapes.R,scale_shape_tremmel,ggthemes
+2012-10-06,Jeff Arnold,theme_base: theme that is easy to inherit from,https://github.com/jrnold/ggthemes/commit/1b3fcbd7e464b933d7e3e6cb367cef5039e8d3be,R/theme-base.R,theme_base,ggthemes
+2013-03-29,Jeff Arnold,added theme_calc,https://github.com/jrnold/ggthemes/commit/83d6f9010e5b6f00323ab81e48a7d1d9bd97a8eb,R/calc.R,theme_calc,ggthemes
+2012-09-06,Jeff Arnold,initial commit,https://github.com/jrnold/ggthemes/commit/1ff019d8e343f3995cc2ec1bc787f76b398c6ea9,R/economist.R,theme_economist,ggthemes
+2012-10-04,Jeff Arnold,"added white/gray version of economist theme, but not exported",https://github.com/jrnold/ggthemes/commit/415d2473e66f0d3490535ccd6ac5f241df1944f1,R/economist.R,theme_economist_white,ggthemes
+2017-03-13,jrnold,Doc example updates,https://github.com/jrnold/ggthemes/commit/53f87ca05258ffeb3fba3635ce98b54c3d93d2ef,R/excel.R,theme_excel,ggthemes
+2012-09-16,Jeff Arnold,added few theme,https://github.com/jrnold/ggthemes/commit/97b7548ea8752a98fdd4aebb53235391e8bb650c,R/few.R,theme_few,ggthemes
+2014-05-03,Jeff Arnold,update docs,https://github.com/jrnold/ggthemes/commit/009d8c25bc2a05ec0b5a64aa455ddbd25cb9d21a,R/fivethirtyeight.R,theme_fivethirtyeight,ggthemes
+2012-11-24,Jeff Arnold,misc,https://github.com/jrnold/ggthemes/commit/543824aa79982f4f299c46aa44db61124e44f6ef,R/theme-base.R,theme_foundation,ggthemes
+2013-03-29,Jeffrey Arnold,Google Docs theme,https://github.com/jrnold/ggthemes/commit/8dc202af11008be06a621358726deff843744c64,R/gdocs.R,theme_gdocs,ggthemes
+2014-12-17,Joshua,adding hcs themes,https://github.com/jrnold/ggthemes/commit/f07e32af50c33dd30694692f7064dc99ab5932cb,R/hc.R,theme_hc,ggthemes
+2012-09-11,Jeff Arnold,added theme_igray,https://github.com/jrnold/ggthemes/commit/8f1135881246558aed35084280ce43eb5aa80d3a,R/igray.R,theme_igray,ggthemes
+2015-03-19,hrbrmstr,Added theme_map,https://github.com/jrnold/ggthemes/commit/b9dfdbe119c56939920f9f6e2f082f1298f5eea9,R/theme-map.R,theme_map,ggthemes
+2014-09-21,Gergely Daróczi,initial POC pander theme,https://github.com/jrnold/ggthemes/commit/35b3be4a9634a4816e2572301f25db285afaab76,R/pander.R,theme_pander,ggthemes
+2015-12-15,jrnold,updates,https://github.com/jrnold/ggthemes/commit/3bce7dbeee90e49731e9c429710b75e2fdb14715,R/base.R,theme_par,ggthemes
+2012-09-07,Jeff Arnold,"added solarized theme, palette, and color scales",https://github.com/jrnold/ggthemes/commit/2676fc411458a1e6e85e485bacbc3f4e85dc132b,R/solarized.R,theme_solarized,ggthemes
+2013-10-19,Jeff Arnold,major changes,https://github.com/jrnold/ggthemes/commit/062ecce003d56f525d25b6c346a71e84d54bb33b,R/solarized.R,theme_solarized_2,ggthemes
+2013-12-14,Jeff Arnold,added theme solid,https://github.com/jrnold/ggthemes/commit/9a3ccfdb43c479782b72b85ecd196fe26eaff051,R/theme-solid.R,theme_solid,ggthemes
+2012-09-07,Jeff Arnold,added theme_stata,https://github.com/jrnold/ggthemes/commit/96237a15e2a0d01e23abc965c84f75e96249e60e,R/stata.R,theme_stata,ggthemes
+2012-09-08,Jeff Arnold,"umm, how did I miss checking this in",https://github.com/jrnold/ggthemes/commit/210d5f0c8852c63b91e9b6f29e7bb41553ba3a77,R/tufte.R,theme_tufte,ggthemes
+2012-10-06,Jeff Arnold,theme_wsj: wall street journal theme,https://github.com/jrnold/ggthemes/commit/c4118f6295d66c94b2ecb12c641346c439287a7e,R/theme-wsj.R,theme_wsj,ggthemes
+2014-08-10,bborges,Added the stylized US map data to sysdata and sandbox; added theme_map() function to maps2.R; slight change to mUSMap function (annd documentation),https://github.com/ProjectMOSAIC/mosaic/commit/fc410a093f9ece2f9e4ea09d4a0eaf3ba085aae1,R/maps2.R,theme_map,mosaic
+2013-07-22,Sean Carmody,Add function to format a Google-style ggplot theme,https://github.com/seancarmody/ngramr/commit/c88dfd4deb6cbb56b78e3d16acf051d2818b79e1,R/themes.R,theme_google,ngramr
+2015-08-12,Tim Lucas,Initial commit.,https://github.com/timcdlucas/palettetown/commit/79d2ffefbb590e8f68e54aa9094eabea6d5115cd,R/ggplot2scales.R,scale_color_poke,palettetown
+2015-08-12,Tim Lucas,Initial commit.,https://github.com/timcdlucas/palettetown/commit/79d2ffefbb590e8f68e54aa9094eabea6d5115cd,R/ggplot2scales.R,scale_colour_poke,palettetown
+2015-08-12,Tim Lucas,Initial commit.,https://github.com/timcdlucas/palettetown/commit/79d2ffefbb590e8f68e54aa9094eabea6d5115cd,R/ggplot2scales.R,scale_fill_poke,palettetown
+2015-09-29,Michael Sachs,bare bones stat and geom for ROC,https://github.com/sachsmc/plotROC/commit/42a77b9d694c3ebcb30c07afbd2d20ca73e0882b,R/geom_roc.R,geom_roc,plotROC
+2015-09-30,Michael Sachs,confidence regions,https://github.com/sachsmc/plotROC/commit/faaf4708d310af28d65fa612d01fe79c0a171a16,R/geom_roc.R,geom_rocci,plotROC
+2015-09-29,Michael Sachs,bare bones stat and geom for ROC,https://github.com/sachsmc/plotROC/commit/42a77b9d694c3ebcb30c07afbd2d20ca73e0882b,R/geom_roc.R,stat_roc,plotROC
+2015-09-30,Michael Sachs,confidence regions,https://github.com/sachsmc/plotROC/commit/faaf4708d310af28d65fa612d01fe79c0a171a16,R/geom_roc.R,stat_rocci,plotROC
+2015-05-19,Joseph,new functions,https://github.com/larmarange/prevR/commit/35d1ae5e2471e272c50ce944edae078f852bed89,R/theme_prevR.r,theme_prevR,prevR
+2015-05-19,Joseph,new functions,https://github.com/larmarange/prevR/commit/35d1ae5e2471e272c50ce944edae078f852bed89,R/theme_prevR.r,theme_prevR_light,prevR
+2009-12-05,hadley,Better labelling,https://github.com/hadley/productplots/commit/4c692d63a735a2976f20c877b46a13cfb816e15d,R/labels.r,scale_x_product,productplots
+2009-12-05,hadley,Better labelling,https://github.com/hadley/productplots/commit/4c692d63a735a2976f20c877b46a13cfb816e15d,R/labels.r,scale_y_product,productplots
+2014-05-15,trinker,added theme_badkitchen to Network methods styling issue #158,https://github.com/trinker/qdap/commit/e96fcd13e82bb29899ffb5517e9dc97e0b3d3426,R/Network.R,theme_badkitchen,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_cafe,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_duskheat,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_grayscale,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_greyscale,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_hipster,qdap
+2014-05-13,trinker,added themes to Network,https://github.com/trinker/qdap/commit/09859d930342d50f1f46c07de8f20ec2715c2152,R/Network.R,theme_nightheat,qdap
+2014-05-15,trinker,added new themes,https://github.com/trinker/qdap/commit/422d3b7aaad35beacbd71959f84df9e0bbdda3b0,R/Network.R,theme_norah,qdap
+2015-06-05,matthieugomez,stat_binmean,https://github.com/matthieugomez/statar/commit/cfcca8c8091ccd213c8da56d4d33cf1ecabd5116,R/stat_binmean.R,stat_binmean,statar
+2015-07-19,Bob Rudis,"Added ggplot continuous/discrete color/fill scales, incorporating work by Noam Ross",https://github.com/sjmgarnier/viridis/commit/03a83d6c41b4ce09abec72d9fa19ab072bc0e048,R/scales.R,scale_color_viridis,viridis
+2015-07-19,Bob Rudis,"Added ggplot continuous/discrete color/fill scales, incorporating work by Noam Ross",https://github.com/sjmgarnier/viridis/commit/03a83d6c41b4ce09abec72d9fa19ab072bc0e048,R/scales.R,scale_fill_viridis,viridis
+2025-10-23,ToledoEM,fromCRANdeprecatedgit,https://github.com/ToledoEM/xkcd/commit/9beeb90dac2812a95184977980dd16ac6c7b4b56,R/theme_xkcd.R,theme_xkcd,xkcd

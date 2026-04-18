@@ -1,0 +1,153 @@
+package,url,on_cran,starts_with_gg,dep_type,category
+ggQQunif,https://github.com/rcorty/ggQQunif,TRUE,TRUE,imports,in grammar
+ggupset,https://github.com/const-ae/ggupset,TRUE,TRUE,imports,in grammar
+xmrr,https://github.com/Zanidean/xmrr,TRUE,FALSE,imports,other
+ggdist,https://mjskay.github.io/ggdist,TRUE,TRUE,imports,in grammar
+ggpage,https://emilhvitfeldt.github.io/ggpage/,TRUE,TRUE,imports,other
+ggpca,https://cran.r-project.org/web/packages/ggpca/index.html,TRUE,TRUE,imports,other
+ggbreak,https://github.com/YuLab-SMU/ggbreak,TRUE,TRUE,imports,in grammar
+ggimg,https://github.com/statsmaths/ggimg,TRUE,TRUE,imports,in grammar
+ggforce,https://github.com/thomasp85/ggforce,TRUE,TRUE,depends,in grammar
+ggiraph,https://github.com/davidgohel/ggiraph,TRUE,TRUE,imports,in grammar
+ggmuller,https://cran.r-project.org/web/packages/ggmuller/index.html,TRUE,TRUE,imports,other
+ggstance,https://github.com/lionel-/ggstance,TRUE,TRUE,imports,in grammar
+ggrepel,https://github.com/slowkow/ggrepel,TRUE,TRUE,depends,in grammar
+ggraph,https://github.com/thomasp85/ggraph,TRUE,TRUE,depends,in grammar
+gginnards,https://docs.r4photobiology.info/gginnards,TRUE,TRUE,depends,in grammar
+ggpp,https://docs.r4photobiology.info/ggpp,TRUE,TRUE,depends,in grammar
+ggpmisc,https://docs.r4photobiology.info/ggpmisc,TRUE,TRUE,imports,in grammar
+ggExtra,https://github.com/daattali/ggExtra,TRUE,TRUE,imports,other
+ggfortify,https://github.com/sinhrks/ggfortify,TRUE,TRUE,depends,other
+gganimate,https://gganimate.com,TRUE,TRUE,depends,other
+ggfx,https://ggfx.data-imaginist.com/,TRUE,TRUE,imports,other
+plotROC,https://github.com/sachsmc/plotROC,TRUE,FALSE,depends,in grammar
+ggthemes,https://github.com/jrnold/ggthemes,TRUE,TRUE,imports,in grammar
+ggspectra,https://docs.r4photobiology.info/ggspectra,TRUE,TRUE,depends,in grammar
+ggstatsplot,https://github.com/IndrajeetPatil/ggstatsplot,TRUE,TRUE,imports,in grammar
+ggnetwork,https://github.com/briatte/ggnetwork,TRUE,TRUE,depends,in grammar
+ggx,https://github.com/brandmaier/ggx,TRUE,TRUE,imports,other
+ggTimeSeries,https://github.com/Ather-Energy/ggTimeSeries,TRUE,TRUE,depends,in grammar
+ggsci,https://nanx.me/ggsci/,TRUE,TRUE,imports,in grammar
+survminer,https://www.sthda.com/english/rpkgs/survminer/,TRUE,FALSE,depends,in grammar
+ggeasy,https://jonocarroll.github.io/ggeasy/,TRUE,TRUE,imports,other
+ggside,https://github.com/jtlandis/ggside,TRUE,TRUE,depends,in grammar
+ggcorrplot,https://rpkgs.datanovia.com/ggcorrplot/,TRUE,TRUE,depends,other
+ggpubr,https://rpkgs.datanovia.com/ggpubr/,TRUE,TRUE,depends,in grammar
+GGally,https://ggobi.github.io/ggally/,TRUE,TRUE,depends,in grammar
+ggseqlogo,https://github.com/omarwagih/ggseqlogo,TRUE,TRUE,imports,in grammar
+ggChernoff,https://github.com/Selbosh/ggChernoff,TRUE,TRUE,imports,in grammar
+ggridges,https://cran.r-project.org/web/packages/ggridges/vignettes/introduction.html,TRUE,TRUE,imports,in grammar
+lemon,https://github.com/stefanedwards/lemon,TRUE,FALSE,imports,in grammar
+cowplot,https://cran.r-project.org/web/packages/cowplot/vignettes/introduction.html,TRUE,FALSE,imports,in grammar
+qqplotr,https://github.com/aloy/qqplotr,TRUE,FALSE,depends,in grammar
+ggalluvial,https://github.com/corybrunson/ggalluvial,TRUE,TRUE,depends,in grammar
+patchwork,https://github.com/thomasp85/patchwork#patchwork,TRUE,FALSE,imports,other
+ggquiver,https://github.com/mitchelloharawild/ggquiver,TRUE,TRUE,imports,in grammar
+ggsignif,https://github.com/const-ae/ggsignif,TRUE,TRUE,imports,in grammar
+ggdag,https://ggdag.malco.io/,TRUE,TRUE,imports,in grammar
+ggformula,https://projectmosaic.github.io/ggformula/,TRUE,TRUE,depends,in grammar
+ggbeeswarm,https://github.com/eclarke/ggbeeswarm,TRUE,TRUE,depends,in grammar
+ggperiodic,https://github.com/eliocamp/ggperiodic,TRUE,TRUE,imports,other
+esquisse,https://github.com/dreamRs/esquisse,TRUE,FALSE,imports,other
+sugrrants,https://pkg.earo.me/sugrrants,TRUE,FALSE,depends,in grammar
+ggfittext,https://wilkox.org/ggfittext,TRUE,TRUE,imports,in grammar
+ggparty,https://github.com/martin-borkovec/ggparty,TRUE,TRUE,depends,in grammar
+gggenes,https://wilkox.org/gggenes,TRUE,TRUE,imports,in grammar
+gggenomes,https://thackl.github.io/gggenomes,TRUE,TRUE,depends,in grammar
+treemapify,https://wilkox.org/treemapify,TRUE,FALSE,imports,in grammar
+lindia,https://github.com/yeukyul/lindia,TRUE,FALSE,imports,other
+ggrastr,https://github.com/VPetukhov/ggrastr,TRUE,TRUE,imports,in grammar
+ggpointdensity,https://github.com/LKremer/ggpointdensity,TRUE,TRUE,imports,in grammar
+ggsom,https://github.com/oldlipe/ggsom,TRUE,TRUE,imports,in grammar
+ggnewscale,https://github.com/eliocamp/ggnewscale,TRUE,TRUE,imports,other
+ggh4x,https://teunbrand.github.io/ggh4x/,TRUE,TRUE,depends,in grammar
+ggarrow,https://teunbrand.github.io/ggarrow/,TRUE,TRUE,depends,in grammar
+legendry,https://github.com/teunbrand/legendry,TRUE,FALSE,depends,in grammar
+ggcharts,https://thomas-neitmann.github.io/ggcharts/index.html,TRUE,TRUE,depends,in grammar
+ggshadow,https://github.com/marcmenem/ggshadow,TRUE,TRUE,imports,in grammar
+ggseg,https://github.com/LCBC-UiO/ggseg,TRUE,TRUE,imports,in grammar
+ggwordcloud,https://lepennec.github.io/ggwordcloud/,TRUE,TRUE,depends,in grammar
+gglorenz,https://github.com/jjchern/gglorenz,TRUE,TRUE,depends,in grammar
+ggpattern,https://github.com/trevorld/ggpattern,TRUE,TRUE,imports,in grammar
+ggtext,https://wilkelab.org/ggtext/,TRUE,TRUE,imports,in grammar
+calendR,https://r-coder.com/calendar-plot-r/,TRUE,FALSE,imports,other
+ggip,https://davidchall.github.io/ggip/,TRUE,TRUE,depends,in grammar
+gglm,https://graysonwhite.github.io/gglm/,TRUE,TRUE,depends,in grammar
+ComplexUpset,https://github.com/krassowski/complex-upset,TRUE,FALSE,imports,in grammar
+see,https://github.com/easystats/see,TRUE,FALSE,imports,in grammar
+directlabels,https://tdhock.github.io/directlabels,TRUE,FALSE,suggests,other
+ggHoriPlot,https://github.com/rivasiker/ggHoriPlot,TRUE,TRUE,depends,in grammar
+ggtrace,https://rnabioco.github.io/ggtrace/,TRUE,TRUE,imports,in grammar
+geomtextpath,https://allancameron.github.io/geomtextpath/,TRUE,FALSE,depends,in grammar
+ggdensity,https://jamesotto852.github.io/ggdensity,TRUE,TRUE,depends,in grammar
+piecepackr,https://trevorldavis.com/piecepackr,TRUE,FALSE,suggests,in grammar
+oblicubes,https://trevorldavis.com/R/oblicubes,TRUE,FALSE,suggests,in grammar
+ggDoubleHeat,https://github.com/PursuitOfDataScience/ggDoubleHeat,TRUE,TRUE,imports,in grammar
+nflplotR,https://nflplotr.nflverse.com,TRUE,FALSE,imports,in grammar
+ggblanket,https://davidhodge931.github.io/ggblanket/articles/ggblanket.html,TRUE,TRUE,imports,in grammar
+ggstar,https://github.com/xiangpin/ggstar,TRUE,TRUE,imports,in grammar
+ggarchery,https://github.com/mdhall272/ggarchery,TRUE,TRUE,imports,in grammar
+tidyterra,https://github.com/dieghernan/tidyterra,TRUE,FALSE,imports,in grammar
+ggseqplot,https://maraab23.github.io/ggseqplot,TRUE,TRUE,imports,other
+ggsurvfit,https://www.danieldsjoberg.com/ggsurvfit/,TRUE,TRUE,imports,in grammar
+ggsector,https://github.com/yanpd01/ggsector,TRUE,TRUE,depends,in grammar
+ggragged,https://mikmart.github.io/ggragged/,TRUE,TRUE,depends,in grammar
+ggmapinset,https://cidm-ph.github.io/ggmapinset/,TRUE,TRUE,imports,in grammar
+ggblend,https://mjskay.github.io/ggblend/,TRUE,TRUE,imports,other
+ggflowchart,https://nrennie.github.io/ggflowchart/,TRUE,TRUE,imports,other
+ggrain,https://github.com/njudd/ggrain,TRUE,TRUE,depends,in grammar
+AMR,https://msberends.github.io/AMR/,TRUE,FALSE,suggests,in grammar
+ichimoku,https://shikokuchuo.net/ichimoku/,TRUE,FALSE,imports,other
+ggstats,https://larmarange.github.io/ggstats/,TRUE,TRUE,imports,in grammar
+ggfoundry,https://cgoo4.github.io/ggfoundry/,TRUE,TRUE,depends,in grammar
+ggalign,https://yunuuuu.github.io/ggalign/,TRUE,TRUE,depends,in grammar
+ggreveal,https://weverthon.com/ggreveal/,TRUE,TRUE,imports,other
+geofacet,https://hafen.github.io/geofacet/,TRUE,FALSE,imports,in grammar
+tidyplots,https://tidyplots.org,TRUE,FALSE,imports,in grammar
+rphylopic,https://rphylopic.palaeoverse.org/,TRUE,FALSE,imports,in grammar
+deeptime,https://williamgearty.com/deeptime,TRUE,FALSE,imports,in grammar
+ggpcp,https://github.com/heike/ggpcp,TRUE,TRUE,imports,in grammar
+ggvolcano,https://cran.r-project.org/web/packages/ggvolcano/index.html,TRUE,TRUE,imports,other
+ggfootball,https://aymennasri.me/ggfootball,TRUE,TRUE,imports,other
+ggfields,https://pepijn-devries.github.io/ggfields/,TRUE,TRUE,imports,in grammar
+ggsankeyfier,https://pepijn-devries.github.io/ggsankeyfier/,TRUE,TRUE,imports,in grammar
+ggpath,https://mrcaseb.github.io/ggpath/,TRUE,TRUE,imports,in grammar
+gglinedensity,https://hrryt.github.io/gglinedensity/,TRUE,TRUE,imports,in grammar
+ggsurveillance,https://ggsurveillance.biostats.dev/,TRUE,TRUE,imports,in grammar
+ggDNAvis,https://ejade42.github.io/ggDNAvis/,TRUE,TRUE,imports,other
+ggdibbler,https://harriet-mason.github.io/ggdibbler/,TRUE,TRUE,imports,in grammar
+gg3D,https://github.com/AckerDWM/gg3D,FALSE,TRUE,depends,in grammar
+ggQC,https://github.com/kenithgrey/ggQC,FALSE,TRUE,imports,in grammar
+ggedit,https://github.com/metrumresearchgroup/ggedit,FALSE,TRUE,depends,in grammar
+gganatogram,https://github.com/jespermaag/gganatogram,FALSE,TRUE,imports,other
+ggalt,https://github.com/hrbrmstr/ggalt,FALSE,TRUE,depends,in grammar
+geomnet,https://github.com/sctyner/geomnet,FALSE,FALSE,depends,in grammar
+autoplotly,https://github.com/terrytangyuan/autoplotly,FALSE,FALSE,imports,other
+ggbump,https://github.com/davidsjoberg/ggbump,FALSE,TRUE,imports,in grammar
+ggtech,https://github.com/ricardo-bion/ggtech,FALSE,TRUE,imports,in grammar
+ggradar,https://github.com/ricardo-bion/ggradar,FALSE,TRUE,imports,other
+ggtree,https://guangchuangyu.github.io/ggtree,FALSE,TRUE,imports,in grammar
+ggseas,https://github.com/ellisp/ggseas,FALSE,TRUE,depends,in grammar
+ggmosaic,https://github.com/haleyjeppson/ggmosaic,FALSE,TRUE,depends,in grammar
+ggthemr,https://github.com/cttobin/ggthemr,FALSE,TRUE,depends,in grammar
+ggpol,https://github.com/erocoar/ggpol,FALSE,TRUE,depends,in grammar
+ggpirate,https://github.com/mikabr/ggpirate,FALSE,TRUE,depends,in grammar
+ggdark,https://github.com/nsgrantham/ggdark,FALSE,TRUE,imports,other
+tvthemes,https://github.com/Ryo-N7/tvthemes,FALSE,FALSE,imports,in grammar
+gghalves,https://github.com/erocoar/gghalves,FALSE,TRUE,depends,in grammar
+humapr,https://github.com/benskov/humapr,FALSE,FALSE,depends,in grammar
+mdthemes,https://github.com/thomas-neitmann/mdthemes,FALSE,FALSE,imports,other
+ggasym,https://jhrcook.github.io/ggasym/,FALSE,TRUE,imports,in grammar
+hrbrthemes,https://github.com/hrbrmstr/hrbrthemes,FALSE,FALSE,imports,in grammar
+econocharts,https://r-coder.com/economics-charts-r/,FALSE,FALSE,imports,other
+ggchromatic,https://teunbrand.github.io/ggchromatic/,FALSE,TRUE,depends,in grammar
+ggheatmap,https://github.com/XiaoLuo-boy/ggheatmap,FALSE,TRUE,depends,other
+ggESDA,https://github.com/kiangkiangkiang/ggESDA,FALSE,TRUE,depends,other
+ggtranscript,https://dzhang32.github.io/ggtranscript/,FALSE,TRUE,imports,in grammar
+ggbraid,https://nsgrantham.github.io/ggbraid,FALSE,TRUE,imports,in grammar
+ggpie,https://github.com/showteeth/ggpie,FALSE,TRUE,imports,other
+ggmagnify,https://github.com/hughjonesd/ggmagnify,FALSE,TRUE,imports,in grammar
+ggoutlierscatterplot,https://github.com/lukastay/ggoutlierscatterplot,FALSE,TRUE,imports,other
+ggautothemes,https://github.com/lukastay/ggautothemes,FALSE,TRUE,imports,other
+eheat,https://github.com/Yunuuuu/eheat,FALSE,FALSE,depends,other
+gguapo,https://eliansoutu.github.io/gguapo/,FALSE,TRUE,imports,other
