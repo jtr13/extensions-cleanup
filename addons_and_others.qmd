@@ -18,12 +18,7 @@ editor_options:
 #| message: false
 library(exttools)
 options(repos = c(CRAN = "https://cloud.r-project.org"))
-# cran_db <- tools::CRAN_package_db()
-# save(cran_db, file = "data/cran_db.Rdata")
-load(file = "data/cran_db.RData")
-# archive_df <- build_archive_df()
-# save(archive_df, file = "data/archive_df.Rdata")
-load(file = "data/archive_df.Rdata")
+load(file = "data/cran_objects.RData")
 ggcolor <- "#FDD84B"
 ```
 
