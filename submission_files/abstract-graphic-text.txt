@@ -1,5 +1,0 @@
-The ggplot2 extension ecosystem has expanded steadily since 2007,
-with increased diversity in the types of grammatical components 
-and plotting tools provided by extension packages, particularly following
-the introduction of ggproto in 2015. This review provides an orientation for users navigating the ecosystem 
-and guidance for developers seeking to contribute to it.
