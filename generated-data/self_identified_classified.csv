@@ -1,0 +1,107 @@
+package,location,category,continuum,reason
+directlabels,gallery,beyond the core grammar,,labels user's plot
+eheat,gallery,beyond the core grammar,,beyond grammar: heatmap layouts
+esquisse,gallery,beyond the core grammar,,GUI builder
+gganimate,gallery,beyond the core grammar,,beyond grammar
+ggblend,gallery,beyond the core grammar,,beyond grammar
+ggeasy,gallery,beyond the core grammar,,ggplot_add helpers
+ggExtra,gallery,beyond the core grammar,,adds marginals to user's plot
+ggfx,gallery,beyond the core grammar,,beyond grammar
+ggnewscale,gallery,beyond the core grammar,,ggplot_add
+ggperiodic,gallery,beyond the core grammar,,periodic data for any geom
+ggram,gallery,beyond the core grammar,,tool: shows the code that made a plot alongside the plot
+ggreveal,gallery,beyond the core grammar,,reveals user's plot
+ggx,gallery,beyond the core grammar,,natural-language interface
+patchwork,gallery,beyond the core grammar,,beyond grammar
+autoplotly,gallery,complete plots,use,autoplot to plotly
+calendR,gallery,complete plots,use,fixed format: calendars (not user data)
+econocharts,gallery,complete plots,use,fixed format: textbook economics curves
+gganatogram,gallery,complete plots,use,fixed format: organ/value table
+ggcorrplot,gallery,complete plots,middle,correlation matrix
+ggDNAvis,gallery,complete plots,use,fixed format: DNA sequences
+ggESDA,gallery,complete plots,use,package output: symbolic data objects
+ggflowchart,gallery,complete plots,use,fixed format: required from/to columns
+ggfootball,gallery,complete plots,use,fetches Understat match data (not user data)
+ggfortify,gallery,complete plots,use,autoplot methods for many model classes
+ggheatmap,gallery,complete plots,middle,any matrix; no mappings
+ggmuller,gallery,complete plots,use,fixed format: population/edge tables
+ggoutlierscatterplot,gallery,complete plots,extend,user data scatter
+ggpage,gallery,complete plots,extend,user text
+ggpca,gallery,complete plots,middle,runs PCA on user data and plots result
+ggpie,gallery,complete plots,extend,user chooses columns
+ggradar,gallery,complete plots,use,fixed format: wide table with group in column 1
+ggseqplot,gallery,complete plots,use,package output: TraMineR sequence objects
+ggvolcano,gallery,complete plots,extend,user chooses logFC/p columns
+ichimoku,gallery,complete plots,use,autoplot of ichimoku objects
+lindia,gallery,complete plots,use,package output: lm diagnostics
+xmrr,gallery,complete plots,extend,user chooses time/measure columns
+ggautothemes,gallery,in grammar,,themes
+ggdark,gallery,in grammar,,themes
+gguapo,gallery,in grammar,,themes
+mdthemes,gallery,in grammar,,themes
+gg.gap,gg,beyond the core grammar,,modifies user's plot (axis breaks)
+ggbuildr,gg,beyond the core grammar,,tool: incremental builds
+ggdiagram,gg,beyond the core grammar,,beyond grammar: diagrams
+GGenemy,gg,beyond the core grammar,,tool: audits plots
+ggfigdone,gg,beyond the core grammar,,tool: manages figures
+gggap,gg,beyond the core grammar,,modifies user's plot
+ggghost,gg,beyond the core grammar,,tool: captures calls
+ggguides,gg,beyond the core grammar,,ggplot_add legend and guide helpers
+gghighlight,gg,beyond the core grammar,,ggplot_add
+gglogger,gg,beyond the core grammar,,tool: logs calls
+ggplotAssist,gg,beyond the core grammar,,GUI builder
+ggplotgui,gg,beyond the core grammar,,GUI builder
+ggplotify,gg,beyond the core grammar,,converts plots
+ggpval,gg,beyond the core grammar,,annotates user's plot
+ggraptR,gg,beyond the core grammar,,GUI builder
+ggsced,gg,beyond the core grammar,,adds phase lines and labels to the user's plot
+ggThemeAssist,gg,beyond the core grammar,,GUI theme editor
+ggtibble,gg,beyond the core grammar,,lists of ggplots
+ggtikz,gg,beyond the core grammar,,post-processes plots
+ggtranslate,gg,beyond the core grammar,,tool: translates plot text
+ggview,gg,beyond the core grammar,,tool: preview
+gg1d,gg,complete plots,middle,any data frame; columns plotted automatically
+ggaligner,gg,complete plots,use,fixed format: sequence alignment
+ggalignment,gg,complete plots,use,fixed format: D&D alignment chart
+ggbiplot,gg,complete plots,use,package output: PCA objects
+ggchangepoint,gg,complete plots,use,autoplot of package's changepoint results
+ggcleveland,gg,complete plots,extend,user data; user chooses x/y
+ggcorrheatmap,gg,complete plots,extend,user data; tidy version takes columns
+ggdmc,gg,complete plots,use,package output: cognitive models
+GGEBiplots,gg,complete plots,use,package output: GGE model
+ggEDA,gg,complete plots,extend,user data frame
+ggenealogy,gg,complete plots,use,fixed format: genealogy data
+ggfixest,gg,complete plots,use,package output: fixest models
+gghalfnorm,gg,complete plots,middle,any numeric vector; no mappings
+gghist,gg,complete plots,middle,any numeric vector; no mappings
+gginference,gg,complete plots,use,package output: htest results
+ggmatplot,gg,complete plots,middle,any matrix; no mappings
+ggmcmc,gg,complete plots,use,package output: MCMC samples
+ggmice,gg,complete plots,extend,takes aes() mapping
+ggmRSCU,gg,complete plots,extend,user chooses x/y/fill
+ggmugs,gg,complete plots,use,fixed format: GWAS summary stats
+GGoutlieR,gg,complete plots,use,package output: outlier analysis
+ggpedigree,gg,complete plots,extend,user data; columns named in arguments
+ggpicrust2,gg,complete plots,use,package output: PICRUSt2
+ggplate,gg,complete plots,extend,user chooses position/value columns
+ggPMX,gg,complete plots,use,package output: NLME diagnostics
+ggpolar,gg,complete plots,extend,user data; user chooses columns
+ggrasp,gg,complete plots,use,package output: genome clustering
+ggrcs,gg,complete plots,use,package output: fitted spline model
+ggrecipes,gg,complete plots,extend,user data; returns a ggplot for further customization
+ggResidpanel,gg,complete plots,use,package output: model diagnostics
+ggrisk,gg,complete plots,use,package output: Cox model
+ggScatRidges,gg,complete plots,extend,user data x/y/group
+ggscidca,gg,complete plots,use,package output: decision curve analysis
+ggsegmentedtotalbar,gg,complete plots,extend,user chooses columns
+ggsem,gg,complete plots,use,package output: SEM path diagrams
+ggsmc,gg,complete plots,use,package output: SMC samples
+ggsurvey,gg,complete plots,extend,user chooses x/y/weights
+ggtaxplot,gg,complete plots,use,fixed format: taxonomy strings
+ggVennDiagram,gg,complete plots,extend,user data
+ggvolc,gg,complete plots,middle,fixed format: differential expression results
+ggchord,gg,in grammar,,exports geoms/coord
+ggdaynight,gg,in grammar,,exports geom (exportPattern)
+gggrid,gg,in grammar,,exports layers
+ggpackets,gg,in grammar,,layer bundles
+ggtime,gg,in grammar,,exports geoms/coords

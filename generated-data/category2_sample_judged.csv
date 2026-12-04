@@ -1,0 +1,201 @@
+"package","judgment","title","n_plot_functions","example_plot_functions","user_data_style_fn","own_class_method"
+"BNPdensity","C","Ferguson-Klass Type Algorithm for Posterior Normalized Random Measures",8,"GOFplots, plot.NRMI1, plot.NRMI2",FALSE,TRUE
+"BTSPAS","C","Bayesian Time-Stratified Population Analysis",7,"TimeStratPetersenDiagErrorWHChinook2_fit, TimeStratPetersenDiagErrorWHChinook_fit, TimeStratPetersenDiagErrorWHSteel_fit",FALSE,FALSE
+"BTdecayLasso","C","Bradley-Terry Model with Exponential Time Decayed Log-Likelihood and Adaptive Lasso",2,"plot.swlasso, plot.wlasso",FALSE,TRUE
+"BeeBDC","B","Occurrence Data Cleaning",6,"dupePlotR, jbd_create_figures, plotFlagSummary",TRUE,FALSE
+"CGGP","C","Composite Grid Gaussian Processes",12,"plot.CGGP, CGGPplotheat, CGGPplothist",TRUE,TRUE
+"CMMs","C","Compositional Mediation Model",1,"CMMs",FALSE,FALSE
+"CRABS","C","Congruent Rate Analyses in Birth-Death Scenarios",6,"plot.CRABS, print.CRABS, plot.CRABSset",FALSE,TRUE
+"CRTspat","C","Workflow for Cluster Randomised Trials with Spillover",1,"plotCRT",FALSE,FALSE
+"CensRegSMSN","C","Censored Linear Regression Models under Heavy‑tailed Distributions",1,"CensRegSMSN",FALSE,FALSE
+"ChainLadder","C","Statistical Methods and Models for Claims Reserving in General Insurance",1,"plot.glmReserve",FALSE,TRUE
+"DDPNA","B","Disease-Drived Differential Proteins Co-Expression Network Analysis",2,"Data_impute, FCSenrichplot",TRUE,FALSE
+"DEET","C","Differential Expression Enrichment Tool",3,"DEET_enrichment_plot, DEET_plot_correlation, proccess_and_plot_DEET_enrich",FALSE,FALSE
+"DamageDetective","C","Detecting Damaged Cells in Single-Cell RNA Sequencing Data",3,"detect_damage, select_penalty, simulate_counts",FALSE,FALSE
+"Directional","C","A Collection of Functions for Directional Data Analysis",7,"africa, asia, europe",FALSE,FALSE
+"DrugExposureDiagnostics","C","Diagnostics for OMOP Common Data Model Drug Records",1,"dataPlotPanel",FALSE,FALSE
+"EQUALSTATS","C","Algorithm Driven Statistical Analysis for Researchers without Coding Skills",10,"function.Check_Distribution, function.Compare_Groups, function.Create_Plots",FALSE,FALSE
+"EQUALrepeat","C","Algorithm Driven Time Series Analysis for Researchers without Coding Skills",3,"function.Measurement_Error, function.Repeated_Measures, function.Time_Series",FALSE,FALSE
+"Eagle","C","Multiple Locus Association Mapping on a Genome-Wide Scale",1,"PlotAM",FALSE,FALSE
+"EpiEstim","C","Estimate Time Varying Reproduction Numbers from Epidemic Curves",2,"estimate_R_plots, plot.estimate_R",FALSE,TRUE
+"Epoch","C","IEEG (Intracranial Electroencephalography) Epoch Data Tools",1,"S4:setMethod:plot:signature(x = ""Epoch"", y = ""missing"")",FALSE,FALSE
+"EvaluateCore","B","Quality Evaluation of Core Collections",5,"bar.evaluate.core, box.evaluate.core, freqdist.evaluate.core",TRUE,FALSE
+"ForeComp","C","Size-Power Tradeoff Visualization for Equal Predictive Ability of Two Forecasts",1,"Plot_Tradeoff",TRUE,FALSE
+"GCEstim","C","Regression Coefficients Estimation Using the Generalized Cross Entropy",6,"plot.cv.lmgce, plot.cv.tsbootgce, plot.lmgce",FALSE,TRUE
+"GPflexViz","A","Graphical Visualizations Related to Genomic Prediction",11,"flex_accuracy, flex_accuracy_diff, flex_accuracy_diff2",FALSE,FALSE
+"GSE","C","Robust Estimation in the Presence of Cellwise and Casewise Contamination and Missing Data",1,"S4:setMethod:plot:signature(x = ""CovRobMiss"", y = ""missing"")",FALSE,FALSE
+"GenomeAdmixR","C","Simulate Admixture of Genomes",5,"plot_joyplot_frequencies, plot_difference_frequencies, plot_frequencies",FALSE,FALSE
+"GofCens","C","Goodness-of-Fit Methods for Right-Censored Data",3,"plot.cumhazPlot, plot.kmPlot, plot.probPlot",FALSE,TRUE
+"HodgesTools","C","Common Use Tools for Genomic Analysis",2,"cpg_analysis, plot_HOMERTFs",FALSE,FALSE
+"ICtest","C","Estimating and Testing the Number of Interesting Components in Linear Dimension Reduction",4,"ggladleplot, ggplot.ictest, ggplot.ladle",FALSE,TRUE
+"IRTM","C","Theory-Driven Item Response Theory (IRT) Models",1,"irt_vis",TRUE,FALSE
+"IRon","C","Solving Imbalanced Regression Tasks",3,"eval.stats, sera, phiPlot",FALSE,FALSE
+"LearnNonparam","C","'R6'-Based Flexible Framework for Permutation Tests",26,"AndersonDarling, AnsariBradley, CDF",FALSE,FALSE
+"MBAnalysis","C","Multiblock Exploratory and Predictive Data Analysis",8,"MBValidation, MBplotBlocks, MBplotScores",FALSE,TRUE
+"MaddisonData","C","Maddison Project Data",1,"ggplotPath",TRUE,FALSE
+"MethScope","C","Ultra-Fast Analysis of Sparse DNA Methylome via Recurrent Pattern Encoding",4,"PlotUMAP, PlotUMAP_fixedwindow, PlotConfusion",FALSE,FALSE
+"MultANOVA","C","Analysis of Designed High-Dimensional Data using the Comprehensive MultANOVA Framework",3,"FisherS, MultANOVA, plot.DCDA",FALSE,TRUE
+"NACHO","C","NanoString Quality Control Dashboard",2,"autoplot.nacho, print.nacho",FALSE,TRUE
+"NMADTA","C","Network Meta-Analysis of Multiple Diagnostic Tests",1,"plot.nmadt",FALSE,TRUE
+"NetworkRiskMeasures","C","Risk Measures for (Financial) Networks",1,"plot.contagion_summary",FALSE,TRUE
+"NeuralNetTools","C","Visualization and Analysis Tools for Neural Networks",17,"garson.default, garson.numeric, garson.nnet",FALSE,FALSE
+"OpeNoise","B","Environmental Noise Pollution Data Analysis",6,"search.tone, PlotNoiseTimeHistory, PlotSpectrogram",TRUE,FALSE
+"OptimalRerandExpDesigns","C","Optimal Rerandomization Experimental Designs",2,"plot.W_base_object, plot.optimal_rerandomization_obj",FALSE,TRUE
+"OrgHeatmap","A","Visualization Tool for Numerical Data on Human/Mouse Organs and Organelles",1,"OrgHeatmap",TRUE,FALSE
+"PLNmodels","C","Poisson Lognormal Models",5,"PLNLDA, PLNPCA, PLNmixture",TRUE,FALSE
+"POMADE","C","Power for Meta-Analysis of Dependent Effects",3,"plot_MADE.mdes, plot_MADE.min_studies, plot_MADE.power",FALSE,FALSE
+"PamBinaries","B","Read and Process 'Pamguard' Binary Data",1,"plotWMD",TRUE,FALSE
+"PathwaySpace","C","Spatial Projection of Network Signals along Geodesic Paths",8,"S4:setMethod:updatePathwaySpace:""PathwaySpace"", weibullDecay, expDecay",FALSE,FALSE
+"PeakSegDisk","C","Disk-Based Constrained Change-Point Detection",1,"plot.PeakSegFPOP_dir",FALSE,TRUE
+"Petersen","C","Estimators for Two-Sample Capture-Recapture Studies",4,"LP_CL_fit, LP_IS_est, LP_IS_fit",TRUE,FALSE
+"PracticalEquiDesign","C","Design of Practical Equivalence Trials",1,"ProbCurve",FALSE,FALSE
+"RCPA","C","Consensus Pathway Analysis",8,"plotKEGGMap, plotMA, plotForest",FALSE,FALSE
+"RRPP","C","Linear Model Evaluation with Randomized Residuals in a Permutation Procedure",1,"convert2ggplot",FALSE,FALSE
+"RSA","C","Response Surface Analysis",7,"aictab, demoRSA, demoSRR",FALSE,TRUE
+"RTL","C","Risk Tool Library - Trading, Risk, Analytics for Commodities",1,"chart_PerfSummary",FALSE,FALSE
+"Rata","C","Automated Test Assembly",1,"plot.ata",FALSE,TRUE
+"RoBSA","C","Robust Bayesian Survival Analysis",4,"plot_prediction, plot_survival, plot_hazard",FALSE,FALSE
+"SCdeconR","C","Deconvolution of Bulk RNA-Seq Data using Single-Cell RNA-Seq Data as Reference",4,"prop_barplot, comparedeg_scatter, comparegsea_scatter",FALSE,FALSE
+"SEQTaRget","C","Sequential Trial Emulation",1,"km_curve",FALSE,FALSE
+"SHARK4R","B","Accessing and Validating Marine Environmental Data from 'SHARK' and Related Databases",2,"create_pie_map, scatterplot",TRUE,FALSE
+"SMASH","C","Subclone Multiplicity Allocation and Somatic Heterogeneity",1,"vis_GRID",FALSE,FALSE
+"STCCGEV","C","Conditional Copula Model for Crop Yield Forecasting",2,"plot_forecast, plot_forecast_compare",FALSE,FALSE
+"TSsmoothing","C","Trend Estimation of Univariate and Bivariate Time Series with Controlled Smoothness",1,"plot_trend",FALSE,FALSE
+"TangledFeatures","C","Feature Selection in Highly Correlated Spaces",1,"TangledFeatures",FALSE,FALSE
+"UncDecomp","C","Uncertainty Decomposition",1,"plot.UD_list",FALSE,TRUE
+"VDAP","C","Peptide Array Analysis Tools",6,"vMotif.lc, vMotif.l, vComp.l",FALSE,FALSE
+"VEwaningVariant","C","Vaccine Efficacy Over Time - Variant Aware",1,"plot.VEwaningVariant",FALSE,TRUE
+"WeatherSentiment","C","Comprehensive Analysis of Tweet Sentiments and Weather Data",1,"sentiment_polarity",FALSE,FALSE
+"XDNUTS","C","Discontinuous Hamiltonian Monte Carlo with Varying Trajectory Length",1,"plot.XDNUTS",FALSE,TRUE
+"ZIHINAR1","C","Zero-Inflated and Hurdle INAR(1) Models",1,"get_pred",FALSE,FALSE
+"aLBI","C","Estimating Length-Based Indicators for Fish Stock Assessment",1,"LWR",FALSE,FALSE
+"adjustedCurves","C","Confounder-Adjusted Survival Curves and Cumulative Incidence Functions",7,"plot.curve_test, plot.adjustedcif, plot.adjustedsurv",FALSE,TRUE
+"agrostab","C","Stability Analysis for Agricultural Research",6,"stability.cv, stability.er, stability.kilch",FALSE,FALSE
+"akc","C","Automatic Knowledge Classification",1,"keyword_cloud",FALSE,FALSE
+"ale","C",NA,0,"",FALSE,FALSE
+"autoGO","C","Auto-GO: Reproducible, Robust and High Quality Ontology Enrichment Visualizations",4,"barplotGO, lolliGO, ssgsea_wrapper",FALSE,FALSE
+"autoReg","C","Automatic Linear and Logistic Regression and Survival Analysis",12,"adjustedPlot, adjustedPlot2, adjustedPlot2.survreg",TRUE,FALSE
+"backShift","C","Learning Causal Cyclic Graphs from Unknown Shift Interventions",1,"plotInterventionVars",FALSE,FALSE
+"bayes4psy","C","User Friendly Bayesian Data Analysis for Psychology",28,"S4:setMethod:plot_fit:signature(object = ""color_class""), S4:setMethod:plot_means_difference:signature(object = ""color_class""), S4:setMethod:plot_means:signature(object = ""color_class"")",FALSE,FALSE
+"bayesplay","C","The Bayes Factor Playground",6,"plot.prior, plot.posterior, plot.likelihood",FALSE,TRUE
+"bayesvl","C","Visually Learning the Graphical Structure of Bayesian Networks and Performing MCMC with 'Stan'",2,"bvl_plotDensity2d, bvl_plotDensity",FALSE,FALSE
+"blandr","C","Bland-Altman Method Comparison",8,"blandr.display.and.draw, blandr.draw, blandr.plot.ggplot",FALSE,FALSE
+"bmm","C","Easy and Accessible Bayesian Measurement Models Using 'brms'",1,"pp_check.bmmfit",FALSE,FALSE
+"bmstdr","C","Bayesian Modeling of Spatio-Temporal Data with R",11,"Bcartime, Bmoving_sptime, Bspatial",TRUE,TRUE
+"brainGraph","C","Graph Theory Analysis of Brain MRI Data",11,"plot.brainGraph_boot, plot.bg_GLM, plot.corr_mats",FALSE,TRUE
+"cito","C","Building and Training Neural Networks",4,"PDP.citodnn, PDP.citodnnBootstrap, ALE.citodnn",TRUE,FALSE
+"climwin","C","Climate Window Analysis",8,"plotall, plotbest, plotbetas",TRUE,FALSE
+"clinDR","C","Simulation and Analysis Tools for Clinical Dose Response Modeling",7,"DRDensityPlot, plot.emaxsimobj, plot.fitEmax",FALSE,TRUE
+"clusterWebApp","C","Universal Clustering Analysis Platform",2,"plot_elbow, plot_radar",FALSE,FALSE
+"commecometrics","C","Ecometric Models of Trait–Environment Relationships at the Community Level",2,"ecometric_space, ecometric_space_qual",FALSE,FALSE
+"complmrob","C","Robust Linear Regression with Compositional Data as Covariates",2,"plot.complmrob, plot.bootcoefs",FALSE,TRUE
+"corkscrew","B","Preprocessor for Data Modeling",1,"transformation",TRUE,FALSE
+"cplm","C","Compound Poisson Linear Models",1,"S4:setMethod:plot:signature(x = ""gini"", y = ""missing"")",FALSE,FALSE
+"cpop","C","Detection of Multiple Changes in Slope in Univariate Time-Series",3,"S4:setMethod:plot:list(""cpop.class""), S4:setMethod:plot:list(""cpop.crops.class"", ""data.frame""), S4:setMethod:plot:list(""crops.class"", ""missing"")",FALSE,FALSE
+"crctStepdown","C","Univariate Analysis of Cluster Trials with Multiple Outcomes",1,"stepdown",TRUE,FALSE
+"ctmva","C","Continuous-Time Multivariate Analysis",2,"plot.mds.ct, procrustes.plot.mds",FALSE,TRUE
+"dbrobust","C","Robust Distance-Based Visualization and Analysis of Mixed-Type Data",1,"visualize_distances",FALSE,FALSE
+"degradr","C","Estimating Remaining Useful Life with Linear Mixed Effects Models",1,"plot_degradr",FALSE,FALSE
+"dispersionIndicators","C","Indicators for the Analysis of Dispersion of Datasets with Batched and Ordered Samples",3,"plot_convex_hull, plot_all_convex_hulls, shared_single_plot_convex_hulls",TRUE,FALSE
+"dslice","C","Dynamic Slicing",1,"slice_show",FALSE,FALSE
+"dualScale","C","Dual Scaling Analysis of Data",1,"plot.dualScale",FALSE,TRUE
+"e2tree","C","Explainable Ensemble Trees",9,"as.rpart.e2tree, summary.e2tree, plot.e2tree",FALSE,TRUE
+"eDNAjoint","C","Joint Modeling of Traditional and Environmental DNA Survey Data in a Bayesian Framework",1,"detection_plot",FALSE,FALSE
+"eRTG3D","B","Empirically Informed Random Trajectory Generation in 3-D",6,"plot2d, plot3d.densities, .plot3d.density",FALSE,FALSE
+"ecocomDP","B","Tools to Create, Use, and Convert ecocomDP Data",10,"plot_taxa_accum_sites, plot_taxa_accum_time, plot_taxa_diversity",TRUE,FALSE
+"ecode","C","Ordinary Differential Equation Systems in Ecology",5,"plot.eode, plot.pc, pc_plot",FALSE,TRUE
+"edar","A","Convenient Functions for Exploratory Data Analysis",5,"ggbox, gghist, ggtpp",TRUE,FALSE
+"eiCircles","C","Ecological Inference of RxC Tables by Overdispersed-Multinomial Models",1,"plot.BPF",FALSE,TRUE
+"emmeans","C","Estimated Marginal Means, aka Least-Squares Means",5,"plot.emm_list, emmip_ggplot, plot.emmGrid",FALSE,TRUE
+"eufmdis.adapt","C",NA,0,"",FALSE,FALSE
+"fEGarch","C","SM/LM EGARCH & GARCH, VaR/ES Backtesting & Dual LM Extensions",2,"S4:setMethod:autoplot:""fEGarch_risk"", S4:setMethod:autoplot:""fEGarch_fit""",FALSE,FALSE
+"fractalforest","C","Simulate Fractal Trees and Forests",2,"plot_forest_profile, plot_tree",FALSE,FALSE
+"ftaproxim","C","Fault Tree Analysis Based on Proxel Simulation",1,"FTUna",FALSE,FALSE
+"gMCPLite","C","Lightweight Graph Based Multiple Comparison Procedures",1,"hGraph",FALSE,FALSE
+"gaussplotR","C","Fit, Predict and Plot 2D Gaussians",1,"ggplot_gaussian_2D",FALSE,FALSE
+"geneNR","B","Automated Gene Identification for Post-GWAS and QTL Analysis",2,"plot_SNP, plot_summariseSNP",FALSE,FALSE
+"geocmeans","C","Implementing Methods for Spatial Fuzzy Unsupervised Classification",5,"plot.FCMres, mapClusters, mapRasters",TRUE,TRUE
+"gfoRmula","C","Parametric G-Formula",3,"plot.gformula_survival, plot.gformula_continuous_eof, plot.gformula_binary_eof",FALSE,TRUE
+"glossa","C","User-Friendly 'shiny' App for Bayesian Species Distribution Models",3,"generate_prediction_plot, plot_cv_metrics, plot_cv_folds_points",TRUE,FALSE
+"grandR","C","Comprehensive Analysis of Nucleotide Conversion Sequencing Data",37,"PlotMismatchPositionForSample, PlotMismatchPositionForType, PlotConversionFreq",TRUE,FALSE
+"grasps","C","Groupwise Regularized Adaptive Sparse Precision Solution",3,"plot.adjmat, plot.blkmat, plot.penderiv",FALSE,TRUE
+"gscaLCA","C","Generalized Structure Component Analysis- Latent Class Analysis & Latent Class Regression",1,"gscaLCA",TRUE,FALSE
+"gspcr","C","Generalized Supervised Principal Component Regression",1,"plot.gspcrcv",FALSE,TRUE
+"heartbeatr","B","A Workflow to Process Data Collected with PULSE Systems",3,"pulse_plot_one, pulse_plot, pulse_plot_raw",FALSE,FALSE
+"hybridModels","C","An R Package for the Stochastic Simulation of Disease Spreading in Dynamic Networks",1,"plot.HM",FALSE,TRUE
+"hydraulics","C","Basic Pipe and Open Channel Hydraulics",6,"moody, operpoint, pumpcurve",FALSE,FALSE
+"hyperSpec","B","Work with Hyperspectral Data, i.e. Spectra + Meta Information (Spatial, Time, Concentration, ...)",5,"qplotspc, qplotmap, qplotc",FALSE,FALSE
+"iNEXT.4steps","C","Four-Step Biodiversity Analysis Based on 'iNEXT'",3,"iNEXT4steps, ggCompleteness, ggEvenness",FALSE,FALSE
+"iRfcb","B","Tools for Managing Imaging FlowCytobot (IFCB) Data",5,"ifcb_is_in_basin, ifcb_is_near_land, ifcb_psd",FALSE,FALSE
+"iclogcondist","C","Log-Concave Distribution Estimation with Interval-Censored Data",2,"iclogcondist_visualization, plot.iclogcondist",FALSE,TRUE
+"icpack","C","Survival Analysis of Interval-Censored Data",2,"plot.predict.icfit, rasterplot",FALSE,TRUE
+"imageRy","B","Modify and Share Images",2,"im.ggplot, im.ridgeline",FALSE,FALSE
+"inferCSN","C","Inferring Cell-Specific Gene Regulatory Network",11,"calculate_metrics, calculate_auroc, calculate_auprc",FALSE,FALSE
+"interpretCI","C","Estimate the Confidence Interval and Interpret Step by Step",7,"draw_n, draw_t, plot.meanCI",TRUE,TRUE
+"ipft","C","Indoor Positioning Fingerprinting Toolset",4,"ipfPlotPdf, ipfPlotEcdf, ipfPlotLocation",FALSE,FALSE
+"itraxR","B","Itrax Data Analysis Tools",5,"itrax_image, itrax_radiograph, itrax_restspectra",TRUE,FALSE
+"jrSiCKLSNMF","C","Multimodal Single-Cell Omics Dimensionality Reduction",4,"PlotLossvsLatentFactors, DetermineDFromIRLBA, MinibatchDiagnosticPlot",FALSE,FALSE
+"latte","C","Interface to 'LattE' and '4ti2'",1,"plot_matrix",FALSE,FALSE
+"lemna","C","Lemna Ecotox Effect Model",1,"plot.lemna_result",FALSE,TRUE
+"litRiddle","C","Dataset and Tools to Research the Riddle of Literary Quality",2,"make.table, make.table2",FALSE,FALSE
+"maicplus","C","Matching Adjusted Indirect Comparison",2,"plot_weights_ggplot, plot.maicplus_estimate_weights",FALSE,TRUE
+"mapbayr","C","MAP-Bayesian Estimation of PK Parameters",6,"plot.mapbayests, hist.mapbayests, mapbayr_vpc",FALSE,TRUE
+"marginaleffects","C","Predictions, Comparisons, Slopes, Marginal Means, and Hypothesis Tests",3,"plot_comparisons, plot_predictions, plot_slopes",FALSE,FALSE
+"mgee2","C","Marginal Analysis of Misclassified Longitudinal Ordinal Data",1,"plot_model",FALSE,FALSE
+"microdiluteR","B","Analysis of Broth Microdilution Assays",2,"check_well_positions, plot_growth_performance",TRUE,FALSE
+"micromap","A","Linked Micromap Plots",9,"RankMaps, CatMaps, labels_build",TRUE,FALSE
+"miniPCH","C","Survival Distributions with Piece-Wise Constant Hazards",1,"autoplot.miniPCH",FALSE,TRUE
+"mlr3resampling","C","Resampling Algorithms for 'mlr3' Framework",3,"plot.pvalue, plot.pvalue_downsample, plot.score",FALSE,TRUE
+"mobr","C","Measurement of Biodiversity",1,"plot.mob_out",FALSE,TRUE
+"modeldb","C","Fits Models Inside the Database",1,"plot_kmeans",TRUE,FALSE
+"neuroUp","C","Plan Sample Size for Task fMRI Research using Bayesian Updating",2,"estim_corr, estim_diff",TRUE,FALSE
+"nixmass","C","Snow Water Equivalent Modeling with the 'Delta.snow' and 'HS2SWE' Models and Empirical Regression Models",1,"plot.nixmass",FALSE,TRUE
+"nph","C","Planning and Analysing Survival Studies under Non-Proportional Hazards",2,"plot_diagram, plot_subgroups",FALSE,FALSE
+"oCELLoc","C","Predicts Suitable Cell Types in Spatial Transcriptomics and scRNA-seq Data",1,"predict_cell_types",FALSE,FALSE
+"oddstream","C","Outlier Detection in Data Streams",1,"gg_featurespace",FALSE,FALSE
+"omicsTools","C","Omics Data Process Toolbox",8,"run_app, pvcaDraw, pieDraw",FALSE,FALSE
+"ordinalsimr","C","Compare Ordinal Endpoints Using Simulations",3,"run_app, plot_distribution_results, plot_power",TRUE,FALSE
+"otsfeatures","B","Ordinal Time Series Analysis",2,"ots_plot, plot_ordinal_cohens_kappa",FALSE,FALSE
+"outstandR","C","Model-Based Standardisation for Indirect Treatment Comparison with Limited Subject-Level Data",1,"plot.outstandR",FALSE,TRUE
+"pathviewr","B","Wrangle, Analyze, and Visualize Animal Movement Data",1,"plot_by_subject",FALSE,FALSE
+"pcadapt","C","Fast Principal Component Analysis for Outlier Detection",6,"scree_plot, score_plot, hist_plot",FALSE,TRUE
+"pepe","B","Data Manipulation",1,"Plot.by.Factr",FALSE,FALSE
+"phenofit","C","Extract Remote Sensing Vegetation Phenology",2,"plot_curvefits, plot_phenofit",FALSE,FALSE
+"plotBart","C","Diagnostic and Plotting Functions to Supplement 'bartCause'",15,"plot_CATE, plot_ICATE, plot_PATE",TRUE,FALSE
+"ppseq","C","Design Clinical Trials using Sequential Predictive Probability Monitoring",2,"plot.calibrate_thresholds, plot.calc_decision_rules",FALSE,TRUE
+"prepkit","B","Data Normalization and Transformation",1,"pp_plot",FALSE,FALSE
+"projmgr","B","Task Tracking and Project Management with GitHub",3,"viz_gantt, viz_taskboard, viz_waterfall",TRUE,FALSE
+"promotionImpact","C","Analysis & Measurement of Promotion Effectiveness",2,"promotionImpact, compareModels",FALSE,FALSE
+"psborrow","C","Bayesian Dynamic Borrowing with Propensity Score",5,"plot_type1error, plot_power, plot_hr",FALSE,FALSE
+"psyntur","A","Helper Tools for Teaching Statistical Data Analysis",6,"scatterplot, tukeyboxplot, histogram",TRUE,FALSE
+"qgcompint","C","Quantile G-Computation Extensions for Effect Measure Modification",1,"plot.qgcompemmfit",FALSE,TRUE
+"quantbayes","C","Bayesian Quantification of Evidence Sufficiency",1,"quant_es_plots",FALSE,FALSE
+"recalibratiNN","C","Quantile Recalibration for Regression Models",4,"gg_CD_global, gg_CD_local, gg_PIT_global",FALSE,FALSE
+"regrrr","C","Toolkit for Compiling, (Post-Hoc) Testing, and Plotting Regression Results",1,"plot_effect",TRUE,FALSE
+"rfisheries","C","'Programmatic Interface to the 'openfisheries.org' API'",1,"fish_plot",FALSE,FALSE
+"rrecsys","B","Environment for Evaluating Recommender Systems",3,"evalChart, dataChart, histogram",FALSE,FALSE
+"rwa","C","Perform a Relative Weights Analysis",1,"plot_rwa",FALSE,FALSE
+"scales","A","Scale Functions for Visualization",6,"demo_continuous, demo_log10, demo_discrete",FALSE,FALSE
+"scatr","A","Create Scatter Plots with Marginal Density or Box Plots",1,"scat",FALSE,FALSE
+"sentopics","C","Tools for Joint Sentiment and Topic Analysis of Textual Data",11,"top_words, plot_top_words, coherence.sentopicsmodel",FALSE,TRUE
+"smoothic","C","Variable Selection Using a Smooth Information Criterion",2,"plot_effects, plot_paths",FALSE,FALSE
+"spatPomp","C","Inference for Spatiotemporal Partially Observed Markov Processes",2,"S4:setMethod:plot:signature(x = ""spatPomp""), S4:setMethod:plot:signature(x = ""igirfd_spatPomp"")",FALSE,FALSE
+"spatialRF","B","Easy Spatial Modeling with Random Forest",25,"moran, moran_multithreshold, plot_evaluation",TRUE,FALSE
+"specieschrom","C","The Species Chromatogram",1,"chromato_env16",FALSE,FALSE
+"spind","C","Spatial Methods and Indices",7,"GEE, WRM, mmiGEE",TRUE,FALSE
+"spsur","C","Spatial Seemingly Unrelated Regression Models",1,"plot.spsur",FALSE,TRUE
+"ssMousetrack","C","Bayesian State-Space Modeling of Mouse-Tracking Experiments via Stan",1,"evaluate_ssm",FALSE,FALSE
+"stdmod","C","Standardized Moderation Effect and Its Confidence Interval",1,"plotmod",FALSE,FALSE
+"sts","C","Estimation of the Structural Topic and Sentiment-Discourse Model for Text Analysis",1,"plot.STS",FALSE,TRUE
+"subscreen","C",NA,0,"",FALSE,FALSE
+"sulcimap","A","Mapping Cortical Folding Patterns",1,"plot_sulci",FALSE,FALSE
+"tidydice","C","Simulates Dice Rolls and Coin Flips",3,"plot_binom, plot_coin, plot_dice",FALSE,FALSE
+"tikatuwq","B","Water Quality Assessment and Environmental Compliance in Brazil",10,"param_plot, param_plot_multi, plot_iet",TRUE,FALSE
+"tsdataleaks","C","Exploit Data Leakages in Time Series Forecasting Competitions",2,"reason_dataleaks, viz_dataleaks",FALSE,FALSE
+"twig","C","For Streamlining Decision and Economic Evaluation Models using Grammar of Modeling",1,"plot_ceac",FALSE,FALSE
+"ultrapolaRplot","A","Plotting Ultrasound Tongue Traces",1,"plotTraces",FALSE,FALSE
+"uotm","C","Uncertainty of Time Series Model Selection Methods",1,"arma.plot",FALSE,FALSE
+"wearables","B","Tools to Read and Convert Wearables Data",1,"plot_artifacts",FALSE,FALSE
+"wql","B","Exploring Water Quality Monitoring Data",9,"S4:setMethod:plot:""WqData"", eofNum, eofPlot",FALSE,FALSE
+"zebu","C","Local Association Measures",1,"plot.lassie",FALSE,TRUE
+"zoo","B","S3 Infrastructure for Regular and Irregular Time Series (Z's Ordered Observations)",1,"autoplot.zoo",FALSE,TRUE

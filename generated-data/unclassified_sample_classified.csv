@@ -1,0 +1,101 @@
+package,dep_type,category,creates_components,calls_ggplot,ggplot2_in_examples,components,exported_plot_functions,internal_ggplot_functions,example_sources,notes
+AQEval,imports,2,FALSE,TRUE,FALSE,,"quantBreakPoints, quantBreakSegments, spectralFrequency",aqe_plotQuantBreakPoints,,
+BNPdensity,imports,2,FALSE,TRUE,TRUE,,"GOFplots, plot.NRMI1, plot.NRMI2, plot.PY1, plot.PY2, plot_clustering_and_CDF, plot_prior_number_of_components, traceplot","plotCDF_noncensored, plotCDF_censored, plotPDF_censored, pp_plot_noncensored, qq_plot_noncensored, pp_plot_censored",README,
+DLMtool,imports,2,FALSE,TRUE,FALSE,,"BK, BK_CC, BK_ML, matlenlim, matlenlim2, minlenLopt1, slotlim","BK_plot, size_lim_plot",,
+DynForest,imports,2,FALSE,TRUE,FALSE,,"plot.dynforest, plot.dynforestgvimp, plot.dynforestpred, plot.dynforestvardepth, plot.dynforestvimp",,,
+EDCimport,imports,2,FALSE,TRUE,TRUE,,"compare_databases, crf_status_plot, edc_crf_plot, edc_patient_gridplot, edc_population_plot, edc_swimmerplot, edc_viewer",".compare_databases_plots, edc_viewer_server",help examples (edc_crf_plot),edc_viewer() is a Shiny app; the other functions return plots.
+EcoNetGen,imports,2,FALSE,TRUE,TRUE,,adj_plot,,README,
+ExPanDaR,imports,2,FALSE,TRUE,TRUE,,"prepare_by_group_bar_graph, prepare_by_group_trend_graph, prepare_by_group_violin_graph, prepare_missing_values_graph, prepare_quantile_trend_graph, prepare_scatter_plot, prepare_trend_graph",,help examples (prepare_quantile_trend_graph); vignettes (ExPanD_notebook),
+ExpGenetic,imports,2,FALSE,TRUE,FALSE,,"basepreplot, lenplot",,,
+FisherEM,depends,2,FALSE,TRUE,FALSE,,"plot.bfem, plot_bound, plot_crit, plot_subspace",,,
+ForeComp,imports,2,FALSE,TRUE,FALSE,,Plot_Tradeoff,,,
+FuzzyPovertyR,imports,2,FALSE,TRUE,FALSE,,"plot.FuzzyMonetary, plot.FuzzySupplementary",,,
+GDAtools,imports,1,TRUE,TRUE,FALSE,"ggproto GeomBag (Geom), StatBag (Stat), StatChull (Stat); layer functions stat_bag(), geom_bag(), stat_chull() — all internal","barplot_contrib, ggadd_corr, ggaxis_variables, ggbootvalid_supvars, ggbootvalid_variables, ggcloud_indiv, ggcloud_variables, ggeta2_variables, ggsmoothed_supvar, nsca.biplot",,,Components are internal (not exported); ggadd_chulls() and ggadd_ellipses() add them to MCA plots.
+ICtest,depends,2,FALSE,TRUE,TRUE,,"ggladleplot, ggplot.ictest, ggplot.ladle, ggscreeplot.ictest",,"help examples (ggplot.ictest, ggplot.ladle); vignettes (PCA)",
+IncidencePrevalence,suggests,2,FALSE,TRUE,TRUE,,"plotIncidence, plotIncidencePopulation, plotPrevalence, plotPrevalencePopulation",emptyPlot,"vignettes (a01_Introduction_to_IncidencePrevalence, a02_Creating_denominator_populations, a03_Creating_target_denominator_populations, ...)",Exported plot functions draw through visOmopResults; emptyPlot() calls ggplot() directly.
+JacobiEigen,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (JacobiEigen),
+L0Learn,imports,2,FALSE,TRUE,FALSE,,"plot.L0Learn, plot.L0LearnCV",,,
+MethodOpt,imports,2,FALSE,TRUE,FALSE,,MethodOpt,server,,ggplot() is called inside the Shiny app launched by MethodOpt().
+NACHO,imports,2,FALSE,TRUE,FALSE,,"autoplot.nacho, print.nacho","plot_metrics, plot_cg, plot_pn, plot_acbd, plot_acmc, plot_pca12",,
+NUETON,imports,2,FALSE,TRUE,TRUE,,plot_nue_compare,,demo,
+NeuralSens,imports,2,FALSE,TRUE,FALSE,,"AlphaSensAnalysis, HessFeaturePlot, HessianMLP.H2OMultinomialModel, HessianMLP.H2ORegressionModel, HessianMLP.default, HessianMLP.list, HessianMLP.mlp, HessianMLP.nn, HessianMLP.nnet, HessianMLP.nnetar, HessianMLP.numeric, SensAnalysisMLP.H2OMultinomialModel",,,
+PLEXI,imports,4,FALSE,FALSE,FALSE,,,,,"subgraph_plot() builds its plot with ggraph::ggraph(), not ggplot()."
+RAINBOWR,suggests,2,FALSE,TRUE,FALSE,,"estNetwork, plotHaploNetwork",,,
+Rage,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (a01_GettingStarted),
+RecordTest,imports,2,FALSE,TRUE,TRUE,,"L.plot, N.plot, foster.plot, p.plot, records",,"help examples (N.plot, change.point); vignettes (RecordTest)",
+RelimpPCR,imports,2,FALSE,TRUE,FALSE,,RelimpPCR,,,
+SLCARE,imports,2,FALSE,TRUE,FALSE,,SLCARE,,,
+SSVS,imports,2,FALSE,TRUE,FALSE,,"plot.ssvs, plot.ssvs_mi",,,
+SpatialEpi,suggests,3,FALSE,FALSE,TRUE,,,,"help examples (NYleukemia_sf, pennLC_sf, scotland_sf)",
+StroupGLMM,imports,3,FALSE,FALSE,TRUE,,,,"help examples (Exam1.1, Exam1.2, Exam7.2, Exam7.3, ...)",
+adjROC,imports,2,FALSE,TRUE,FALSE,,"adjroc, boot.adjroc",,,
+alien,imports,2,FALSE,TRUE,TRUE,,"likelihood_map, plot_snc",,"vignettes (basic_usage, native_discoveries, simulations); README",
+assertHE,imports,2,FALSE,TRUE,FALSE,,plot_PSA_stability,,,
+audiometry,imports,2,FALSE,TRUE,TRUE,,"gg_freiburg, gg_pta",,"help examples (gg_freiburg, gg_pta); vignettes (Freiburger, Intro_to_PTA_Standards)",
+beezdiscounting,imports,2,FALSE,TRUE,FALSE,,"plot.prop_ss_output, plot.score_mcq27_output, plot_dd",,,
+benchmarkme,suggests,4,FALSE,FALSE,FALSE,,,,,"Suggests ggplot2; no use in R code, help examples, vignettes, README or demos."
+btergm,suggests,2,FALSE,TRUE,TRUE,,marginalplot,,help examples (marginalplot),
+censobr,suggests,3,FALSE,FALSE,TRUE,,,,"vignettes (censobr, census_tracts_data)",
+conos,imports,2,FALSE,TRUE,FALSE,,"Conos, p2app4conos, plotClusterBarplots, plotClusterBoxPlotsByAppType, plotComponentVariance, scanKModularity",,,
+daiquiri,imports,2,FALSE,TRUE,FALSE,,,"plot_timeseries_static, plot_overview_totals_static, plot_overview_heatmap_static, plot_subcat_heatmap_static, plot_stratified_facetgrid_static, plot_stratified_totals_static",,ggplot() is called only by internal functions used in the HTML report made by daiquiri_report().
+dbplot,imports,2,FALSE,TRUE,TRUE,,"dbplot_bar, dbplot_boxplot, dbplot_histogram, dbplot_line, dbplot_raster",,"help examples (dbplot-package, dbplot_bar, dbplot_boxplot, dbplot_histogram, ...); README",
+decisionSupport,imports,2,FALSE,TRUE,FALSE,,"compound_figure, plot.EVPI_res, plot_cashflow, plot_distributions, plot_evpi, plot_pls",,,
+disaggregation,imports,2,FALSE,TRUE,TRUE,,"plot.disag_data, plot.disag_model, plot.disag_prediction","plot_polygon_data, plot_mesh",vignettes (disaggregation),
+dsBaseClient,imports,2,FALSE,TRUE,TRUE,,ds.boxPlot,ds.boxPlotGG,help examples (ds.boxPlot),
+duet,imports,2,FALSE,TRUE,FALSE,,"op_plot_quality, op_plot_timeseries, op_smooth_timeseries",,,
+edina,imports,2,FALSE,TRUE,FALSE,,"model_selection_graph.auto_edina, parameter_evolution_graph.auto_edina, q_graph.edina, q_graph.matrix, q_graph.q_matrix",q_heatmap,,
+emuR,suggests,3,FALSE,FALSE,TRUE,,,,help examples (add_signalViaMatlab),
+facerec,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (intro); README,
+flexFitR,imports,1,TRUE,TRUE,TRUE,"ggproto CordRadar (CoordPolar) — internal, defined inside plot.performance()","plot.explorer, plot.modeler, plot.performance, plot_fn",,"help examples (compute_tangent); vignettes (modeling_soybean, predicted_values)",CordRadar is defined inside the exported plot.performance() method; it is not exported on its own.
+gap,imports,2,FALSE,TRUE,TRUE,,"ESplot, mr",,help examples (mr),
+geocodebr,suggests,4,FALSE,FALSE,FALSE,,,,,"Suggests ggplot2; no use in R code, help examples, vignettes, README or demos."
+gofigR,suggests,4,FALSE,FALSE,FALSE,,,,,Converts base-graphics plots to ggplot objects (ggplotify) and saves them with ggsave(); no ggplot() call.
+grepreaper,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (Introduction-to-grepreaper),
+gsignal,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (gsignal),
+hatchR,imports,2,FALSE,TRUE,TRUE,,"fit_model, plot_check_temp, plot_phenology",,"vignettes (Advanced_plotting, Introduction, Non-fish, ...); README",
+icr,suggests,3,FALSE,FALSE,TRUE,,,,help examples (krippalpha),
+ineAtlas,suggests,3,FALSE,FALSE,TRUE,,,,"vignettes (ineAtlas-income-voting, mapping-with-ineatlas)",
+injurytools,imports,2,FALSE,TRUE,TRUE,,"gg_photo, gg_prevalence, gg_rank, gg_riskmatrix",,"help examples (gg_prevalence, gg_rank); vignettes (model-injury-data-i, model-injury-data-ii, visualize-injury-data); README",
+iotarelr,imports,2,FALSE,TRUE,FALSE,,"plot_iota, plot_iota2_alluvial",,,
+lightsf,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (lightsf_vignette),
+lsl,imports,2,FALSE,TRUE,FALSE,,lslSEM,,,
+makeit,suggests,4,FALSE,FALSE,FALSE,,,,,"Suggests ggplot2; no use in R code, help examples, vignettes, README or demos."
+moderate.mediation,imports,2,FALSE,TRUE,FALSE,,modmed.plot,,,
+modnets,imports,2,FALSE,TRUE,FALSE,,"centPlot, clustPlot, condPlot, intsPlot, plot.GVARsim, plot.SURnet, plot.bootNet, plot.ggm, plot.ggmSim, plot.lmerVAR, plot.mlGVAR, plot.mlGVARsim",netsimulator,,
+mpathr,imports,2,FALSE,TRUE,TRUE,,plot_response_rate,,vignettes (mpathr),
+mppR,imports,2,FALSE,TRUE,FALSE,,"EC_effect, MQE_proc, mppGE_proc, plot.QTLprof, plot_QxEC, plot_allele_eff_GE",MQE_plot,,
+mudfold,imports,2,FALSE,TRUE,FALSE,,plot.mdf,"plot_irf, plot_persons, plot_scale",,
+nixtlar,imports,2,FALSE,TRUE,FALSE,,nixtla_client_plot,,,
+normref,imports,2,FALSE,TRUE,FALSE,,plot_drel,,,
+novelqualcodes,imports,2,FALSE,TRUE,FALSE,,"plot_novelty, plot_richness",,,
+obAnalytics,imports,1,TRUE,TRUE,FALSE,complete theme themeBlack() — internal,"plotCurrentDepth, plotEventMap, plotEventsHistogram, plotPriceLevels, plotTimeSeries, plotTrades, plotVolumeMap, plotVolumePercentiles",plotPriceLevelsFaster,,themeBlack() is internal; the exported plot functions add it to every plot.
+parafac4microbiome,imports,2,FALSE,TRUE,TRUE,,"assessModelQuality, assessModelStability, plotModelMetric, plotModelStability, plotModelTCCs, plotPARAFACmodel",,"help examples (plotPARAFACmodel); vignettes (Fujita2023, Introduction, Shao2019, ...)",
+pedtricks,imports,2,FALSE,TRUE,FALSE,,ggpedigree,,,
+poppr,imports,2,FALSE,TRUE,TRUE,,"S4:setMethod:as.genambig:signature(x = ""genind""), diversity_ci, genotype_curve, ia, info_table, mlg.table, plot.ialist, plot.pairia, poppr, poppr.all, poppr.amova","mlg_barplot, boot_plot, poppr.plot","help examples (genotype_curve, ia, poppr, private_alleles, ...)",
+pricesensitivitymeter,imports,2,FALSE,TRUE,TRUE,,psm_plot,,"help examples (psm_plot); vignettes (interpolation-in-small-samples, visualizing-psm-results); README",
+processmapR,imports,2,FALSE,TRUE,FALSE,,"dotted_chart.activitylog, dotted_chart.eventlog, dotted_chart.grouped_activitylog, dotted_chart.grouped_eventlog, lined_chart.activitylog, lined_chart.eventlog, lined_chart.grouped_activitylog, lined_chart.grouped_eventlog, plot.process_matrix, trace_explorer.eventlog","dotted_chart_plot, lined_chart_plot",,
+quarks,imports,4,FALSE,FALSE,FALSE,,,,,Imports ggplot2 in NAMESPACE for a Shiny helper; no ggplot() call.
+r5r,suggests,3,FALSE,FALSE,TRUE,,,,"help examples (check_transit_availability, isochrone); vignettes (accessibility, detailed_itineraries, fare_structure, ...)",
+rerddapXtracto,imports,3,FALSE,FALSE,TRUE,,,,vignettes (UsingrerddapXtracto),
+rfVarImpOOB,imports,2,FALSE,TRUE,FALSE,,"plotVI, plotVI2",,,
+rhierbaps,imports,3,FALSE,FALSE,TRUE,,,,vignettes (introduction); README,"plot_sub_cluster() builds its plot with ggtree::ggtree(), not ggplot()."
+rinat,imports,2,FALSE,TRUE,TRUE,,inat_map,,"vignettes (rinat-intro, species-distribution); README",
+sadists,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (sadists); README,Also a Shiny example app in inst/ that calls ggplot().
+searchAnalyzeR,imports,2,FALSE,TRUE,TRUE,,"PRISMAReporter, SearchAnalyzer, compare_terms, complete_search_workflow, create_prisma, find_top_terms, plot_db_performance, plot_keyword_eff, plot_overview, plot_pr_curve, plot_sensitivity, plot_temporal",,"vignettes (Comparing_Search_Strategies_with_searchAnalyzeR, Real_PubMed_Search_Analysis_with_searchAnalyzeR)",
+sfcentral,suggests,3,FALSE,FALSE,TRUE,,,,"help examples (centrality, sd_box, sd_distance, sd_ellipse)",
+simrel,imports,2,FALSE,TRUE,TRUE,,"AppSimrel, ggsimrelplot, plot_beta, plot_cov, plot_covariance, plot_simrel",,"help examples (plot_beta, plot_covariance); vignettes (mbrdsim)",
+slurm,suggests,3,FALSE,FALSE,TRUE,,,,help examples (sacct_tasks),ggplot() appears only in example code stored in R/ with inlinedocs (ex = function() {...}).
+smile,suggests,3,FALSE,FALSE,TRUE,,,,"vignettes (fit-and-pred, sai, sf-to-spm)",
+snfa,imports,3,FALSE,FALSE,TRUE,,,,help examples (reflect.data),
+stors,suggests,2,FALSE,TRUE,FALSE,,plot.proposal,,,
+survstan,imports,2,FALSE,TRUE,TRUE,,ggresiduals.survstan,,help examples (survfit.survstan); vignettes (LRT),
+tall,imports,4,FALSE,FALSE,FALSE,,,,,Imports ggplot2 in NAMESPACE for its Shiny app; no ggplot() call in R/.
+telemetR,imports,2,FALSE,TRUE,FALSE,,"rSSR_plot, residence_plot",,,
+tfestimators,suggests,2,FALSE,TRUE,FALSE,,plot.tf_estimator_history,,,
+theorytools,suggests,3,FALSE,FALSE,TRUE,,,,"vignettes (augmented_dags, causal-inference, computational_social_science)",
+tidyLPA,imports,2,FALSE,TRUE,TRUE,,"plot.bestLPA, plot.tidyLPA, plot_bivariate.tidyProfile",".base_plot, .plot_density_fun, plot_tidyLPA",help examples (single_imputation),
+tidydice,imports,2,FALSE,TRUE,FALSE,,"plot_binom, plot_coin, plot_dice","plot_single_coin, plot_single_dice",,
+tidywater,imports,2,FALSE,TRUE,TRUE,,"plot_ions, plot_lead",,"vignettes (coeff_fitting_chemdose_dbp, help_functions_blend_waters, help_functions_chemdose_ph)",
+toxSummary,imports,2,FALSE,TRUE,FALSE,,toxSummary_app,,,ggplot() is called inside the Shiny app launched by toxSummary_app().
+trackopt,imports,2,FALSE,TRUE,TRUE,,autoplot.trackopt,"autoplot_trackopt_1d, autoplot_trackopt_2d","help examples (nlm_track, trackopt-package); README",
+tsfeatures,suggests,3,FALSE,FALSE,TRUE,,,,vignettes (tsfeatures),

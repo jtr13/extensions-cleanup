@@ -4,3 +4,6 @@
 .httr-oauth
 .DS_Store
 .quarto
+.positai
+unclassified-work/
+c2s_pkgs.txt
