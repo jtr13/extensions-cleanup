@@ -1,0 +1,1211 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{interact}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[style=authoryear,uniquename=init,giveninits=true,maxbibnames=6,minbibnames=6]{biblatex}
+\addbibresource{references.bib}
+
+
+\usepackage{orcidlink}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={The ggplot2 extension ecosystem: an overview for users and developers},
+  pdfauthor={H. Sherry Zhang; Evangeline Reynolds; Joyce Robbins},
+  pdfkeywords={\xmpquote{ggplot2}, \xmpquote{extension
+packages}, \xmpquote{grammar of
+graphics}, \xmpquote{ggproto}, \xmpquote{R}, \xmpquote{object-oriented
+programming}, \xmpquote{data visualization}},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The ggplot2 extension ecosystem: an overview for users and
+developers}
+\author{H. Sherry
+Zhang$\textsuperscript{1}$~\orcidlink{0000-0002-7122-1463}, Evangeline
+Reynolds$\textsuperscript{2}$~\orcidlink{0000-0003-2781-9086}, Joyce
+Robbins$\textsuperscript{3}$~\orcidlink{0009-0006-5639-2631}}
+
+\thanks{CONTACT: H. Sherry
+Zhang. Email: \href{mailto:hsherryzhang@utexas.edu}{\nolinkurl{hsherryzhang@utexas.edu}}. Evangeline
+Reynolds. Email: \href{mailto:evangeline.mae@gmail.com}{\nolinkurl{evangeline.mae@gmail.com}}. Joyce
+Robbins. Email: \href{mailto:jtr13@columbia.edu}{\nolinkurl{jtr13@columbia.edu}}. }
+\begin{document}
+\captionsetup{labelsep=space}
+\maketitle
+\textsuperscript{1}  Department of Statistics and Data Sciences,
+University of Texas at Austin,  USA\\ \textsuperscript{2}  Josef Korbel
+School of Global and Public Affairs, University of
+Denver,  USA\\ \textsuperscript{3}  Department of Statistics, Columbia
+University,  USA
+\begin{abstract}
+In this article, we provide a comprehensive overview of the ggplot2
+extension ecosystem, a diverse collection of R packages that, as the
+name suggests, extends the functionality of the ggplot2 graphics
+package, first released in 2007. Starting from packages whose authors
+present them as extensions, we develop a conceptual classification of
+extensions into three types: in-grammar extensions that add new
+components consistent with the grammar of graphics philosophy,
+extensions that provide complete plots, and extensions that go beyond
+the core grammar. Using this classification, we characterize the size,
+structure, and historical development of the ecosystem, highlighting
+patterns in component types and growth before and after the introduction
+of the ggproto object-oriented system in 2015. Finally, we outline the
+conceptual and technical foundations required to extend each ggproto
+class and discuss design considerations that arise when creating new
+components. By mapping the landscape of extension development, this
+review provides an orientation for users navigating the ecosystem and
+guidance for developers seeking to contribute to it.
+\end{abstract}
+\begin{keywords}
+\def\sep{;\ }
+ggplot2\sep extension packages\sep grammar of
+graphics\sep ggproto\sep R\sep object-oriented programming\sep 
+data visualization
+\end{keywords}
+
+
+\section{Introduction}\label{introduction}
+
+Over the past two decades, the ggplot2 graphics package
+\autocite{Wickham2016} has become one of the most widely used
+visualization tools in statistical computing, with more than 6,000
+packages on CRAN, the Comprehensive R Archive Network
+\autocite{Hornik2012}, listing it as a dependency as of January 2026. A
+key reason for ggplot2's wide adoption is its flexible and composable
+design, which implements the theoretical framework in Leland Wilkinson's
+The Grammar of Graphics \autocite{Wilkinson2005}. The ``gg'' in ggplot2
+acknowledges Wilkinson's vision of moving beyond a chart-template
+approach toward a declarative system for constructing statistical
+graphics from a set of independent components (layers, scales, guides,
+facets, coordinate systems, and themes). Within this framework, users
+specify how variables in the data are mapped to aesthetic attributes and
+how these mappings are structured and rendered through these components.
+
+Wilkinson's grammar of graphics approach also underlies a broad range of
+modern visualization systems, including Tableau \autocite{Meeks2019},
+Vega-Lite \autocite{vegalite}, Observable Plot \autocite{Bostock2021},
+Altair \autocite{Altair}, and the plotnine Python package
+\autocite{Kibirige2026}, which is a direct port of ggplot2.
+
+In broad terms, a ggplot2 \emph{extension package} is an R package that
+augments the functionality of the ggplot2 package. The extension
+landscape expanded significantly after ggplot2 2.0.0 introduced the
+\emph{ggproto} object-oriented system in 2015, which enabled developers
+to implement new grammatical components more readily. The resulting
+proliferation has motivated community resources such as the
+\emph{\href{https://exts.ggplot2.tidyverse.org/gallery/}{ggplot2
+extension gallery}}, a self-curated group of packages, to help users
+find useful packages. Additionally, the
+\emph{\href{https://ggplot2-extenders.github.io/ggplot-extension-club/}{ggplot2
+extenders club}} has provided a lively forum for sharing extension
+design patterns, pitfalls, and development practices through virtual
+meetings and online discussions.
+
+\subsection{Developing a typology}\label{developing-a-typology}
+
+Mapping the packages that extend ggplot2 is not straightforward. As is
+common in open-source projects that grow from the bottom up, there is no
+agreed-upon definition of what such a package is. Our strategy for
+identifying and classifying ggplot2 extensions was to begin with a
+relatively small group of packages self-identified by their authors as
+belonging to the ggplot2 extension system. The two primary ways of doing
+so are submitting a package to the ggplot2 extension gallery or giving
+the package a name with a \emph{gg-prefix}, that is, a name starting
+with ``gg'' or ``GG''. By submitting a package to the gallery, a package
+author can signal that they view their work as an extension of ggplot2.
+The gallery website provides an option for anyone to ``add their
+extension'' but no definition of what an extension is. On January 25,
+2026, the snapshot date used throughout this paper, the gallery listed
+154 packages. On CRAN we find an additional 131 packages that are not in
+the gallery but are self-identified as ggplot2 extensions by the
+gg-prefix naming convention, for a total of 285 packages. (About 75\% of
+gallery packages also follow this pattern.)
+
+We began by identifying \emph{in-grammar} extensions--those that export
+grammatical components. We searched the NAMESPACEs of all
+self-identified extension packages for exported functions that start
+with \texttt{geom\_}, \texttt{stat\_}, \texttt{position\_},
+\texttt{coord\_}, \texttt{facet\_}, \texttt{scale\_} or
+\texttt{theme\_}, using \texttt{get\_components\_cran()} from exttools,
+a package written specifically to aid in extension research for this
+article \autocite{Robbins2026}. (There are dozens of other functions
+with standard prefixes in ggplot2's
+\href{https://github.com/tidyverse/ggplot2/blob/main/NAMESPACE}{NAMESPACE}
+that could be considered grammatical components; we limit our analysis
+to these seven, as they are the major building blocks of ggplot2.) Among
+the combined group of gallery and gg-prefix packages, 179 of 285, or
+62.8\% are in-grammar.
+
+One could argue that only in-grammar packages are true ggplot2
+extensions, but we do not take that view. We favor the direction in
+which the term is used in the field, that is, in the extension gallery
+and the ggplot2 extenders club, where its implicit definition covers
+more than packages that add grammatical components. Therefore we
+examined the remaining 106 packages to determine if there are patterned
+ways in which ggplot2 is extended other than through grammatical
+components. Classifying into groups was not an easy process. We tried
+some complex systems of categorization but ultimately settled on
+splitting these packages into two groups: those that provide
+\emph{complete plots} and those that extend ggplot2 in ways that go
+\emph{beyond the core grammar}.
+
+Thus the conceptual classification that emerged from our research
+consists of three types of extensions; each will be fleshed out in more
+detail in subsequent sections. Some packages span multiple categories;
+for counting purposes later on, we define them by their main
+contribution.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \emph{In-grammar extensions}: The package exports at least one ggplot2
+  grammatical component.
+\item
+  \emph{Complete plots}: The package provides functions that prepare the
+  data for a plot and then call \texttt{ggplot()}, layering existing
+  components (geoms, scales, themes, etc.) and returning a finished
+  plot.
+\item
+  \emph{Beyond the core grammar}: The package takes ggplot2 into areas
+  the grammar itself does not cover, such as animation, interactivity,
+  or combining plots.
+\end{enumerate}
+
+The three types of extensions are descriptive; we do not rank one above
+another. Within each type, however, we believe there are more and less
+successful ways to structure an extension package.
+
+\subsection{Classifying the remaining
+packages}\label{classifying-the-remaining-packages}
+
+Since self-identified packages do not comprise the full universe of
+ggplot2 extension packages, our next step was to apply this
+classification to the \textbf{ggplot2 ecosystem}, which we take to be
+all packages on CRAN that depend on, import, or suggest ggplot2, along
+with packages in the ggplot2 extension gallery, for a total of 6,115
+packages. To do so, we ran the component prefix search and also
+downloaded each package's code and documentation, sorting the packages
+by their most substantial use of ggplot2: exporting grammatical
+components, calling \texttt{ggplot()}, or using ggplot2 only minimally,
+such as in documentation. Packages that list ggplot2 under Suggests and
+use it only in examples, vignettes, or tests fall into this last group;
+they do not extend ggplot2. Across the whole ecosystem, the prefix
+search found 570 in-grammar packages: the 179 self-identified packages
+described above and 391 others. The second type--the complete
+plots--proved particularly hard to classify. Some are clearly extensions
+and some clearly are not, but the boundary is blurry. It is useful,
+therefore, to think of the complete plot packages as falling on a
+continuum from extending ggplot2 to simply using ggplot2. We reviewed a
+random sample of 200 of them more closely to see how they are
+distributed along it. The third type, packages that go beyond the core
+grammar, could not be identified through an automated process, since
+each contributes to the ggplot2 ecosystem in a unique way. Because there
+were too many remaining packages to go through manually, we did not look
+for this type among them in our initial exploration of the full
+ecosystem.
+
+\subsection{Dating packages}\label{dating-packages}
+
+To map the growth of the ecosystem over time, we date each package by
+the year of its first release on CRAN. For packages from ggplot2's early
+years, however, this date can be misleading: some added ggplot2
+components long after they were first released, in a few cases before
+ggplot2 itself. In addition, before roxygen2 \autocite{roxygen2} was
+widely adopted, many packages exported functions with
+\texttt{exportPattern()} rather than naming them in \texttt{NAMESPACE};
+ggplot2 itself did not name its exports until December 2010 on GitHub
+(commit
+\href{https://github.com/tidyverse/ggplot2/blob/953fe4717f32843c635e3ef1c068086cf4cc36f3/NAMESPACE}{953fe47})
+and March 2012 on CRAN. For these early packages we therefore date each
+grammatical component by its first appearance in a package's
+\texttt{NAMESPACE} file or in an \texttt{.r}/\texttt{.R} file, whichever
+is earlier, on either GitHub or CRAN. Packages that export no components
+are dated by their first call to \texttt{ggplot()}.
+
+\section{History of ggplot2
+extensions}\label{history-of-ggplot2-extensions}
+
+ggplot2 is built on the second of R's two graphics systems. The original
+base R graphics follow a painter's model: functions such as
+\texttt{plot()} and \texttt{lines()} draw directly on the device, and
+once something is drawn it cannot be retrieved or modified
+\autocite{murrell2005r}. In contrast, Paul Murrell's grid package
+represents a plot as a tree of \emph{grobs}--\emph{gr}aphical
+\emph{ob}jects--that can be stored, edited, and combined before anything
+is drawn \autocite{murrell2009r}. Hadley Wickham built ggplot2 on grid
+and first released it on CRAN in 2007; its layered grammar of graphics
+is described in \textcite{Wickham2010}. That choice is what makes
+ggplot2 extensible: a plot is an object rather than a drawing, so
+extension packages can contribute new components to it, and a new geom
+ultimately returns grobs that ggplot2 draws alongside its own.
+
+\subsection{Before ggproto (2007-2015)}\label{before-ggproto-2007-2015}
+
+Extending ggplot2 before an official extension system existed was, in
+Thomas Lin Pedersen's words, a ``here be dragons'' situation
+\autocite{Pedersen2020talk}. The first packages to use ggplot2 to create
+plots (and that are still on CRAN) include profr \autocite{profr} in
+2008 and spcosa \autocite{Brus2022}, ez \autocite{Lawrence2026ez} and
+munsell \autocite{munsell} in 2009. These packages provide functions to
+create specific plots based on data produced by the package: profiling
+data, compact stratifications and sampling patterns, factorial
+experiment effects, and color spaces, respectively. These packages are
+noteworthy for their early use of ggplot2, but do not provide generic
+tools to expand the user's capability to create plots with their own
+data using ggplot2.
+
+In this sense, GGally, which was released in 2010, three years after the
+release of ggplot2, is the first true extension package. It was
+intentionally written to fill gaps in ggplot2, captured by the package's
+succinct title: ``Extension to ggplot2.'' Package authors explain how
+the \texttt{ggpairs()} function in GGally, which produces a highly
+customizable generalized pairs plot, extends the grammar:
+
+\begin{quote}
+Wickham's interpretation of the grammar of graphics treats the
+scatterplot matrix as a facetted plot. Facetting involves partitioning
+data and displaying the resulting subsets in separate plots. Originally,
+this technique was designed for studying conditional distributions such
+as the scatterplots of X versus Y conditional on a categorical variable
+W. \ldots{} Making a scatterplot matrix using facetting requires a
+little sleight of hand, because a scatterplot matrix is a plot of the
+joint rather than conditional distributions. The data needs to be
+expanded into a long form with four columns, the first two containing
+the variable names and the other two with the data values for the
+horizontally- and vertically-displayed variables. Facetting is then
+applied to the first two columns of variable names, yielding each pair
+of scatterplots. \ldots{} it is advantageous to consider the generalized
+pairs plot as a type of layout of multiple different plots -- call the
+complete layout a composite plot. The scatterplot matrix is then a
+special case, where all of the plots are uniformly scatterplots.
+\autocite{Generalized}
+\end{quote}
+
+While the package originally focused on pairs plots, its functionality
+has expanded over time and it continues to be a widely used extension
+package. Still, fifteen years later, it is amusing to hear from package
+author Barret Schloerke (personal correspondence, August 2025) that the
+authors believed GGally was the only extension package that would ever
+be needed.
+
+Although a formal extension system did not exist, in-grammar extensions
+started appearing in 2012. There are 25 packages on CRAN in addition to
+ggplot2 that exported grammatical components before 2016, and an
+additional 2 in the ggplot2 extension gallery only. Together they
+introduced 365 components, 170 of them in ggplot2 itself. As
+Figure~\ref{fig-pre2016-in} shows, ggplot2 introduced new components
+every year during this period. The large number of components introduced
+from 2012-2014 was primarily attributable to two packages, ggthemes (77
+components) and ggtern (55); the remaining 25 packages added 63. Only
+toward the middle of 2014 do we observe a rapid increase in the
+diversity of packages adding ggplot2 components.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/pre2016-1.png}
+
+}
+
+\caption{\label{fig-pre2016-in}ggplot2 added components every year
+before 2016, with the 2012-2014 spikes driven by ggthemes and ggtern
+(top). Among the remaining packages, both the number of components and
+the diversity of contributors rise sharply from mid-2014 (bottom).}
+
+\end{figure}%
+
+The vast majority of components added by extension packages during these
+years were scales and themes. Before 2013, only four new geoms were
+introduced: \texttt{geom\_axis()} in the DescribeDisplay package, an
+interface to GGobi's describe display plugin \autocite{DescribeDisplay};
+\texttt{geom\_leg()} in ggmap \autocite{ggmap}; and
+\texttt{geom\_rangeframe()} and \texttt{geom\_tufteboxplot()} in
+ggthemes \autocite{ggthemes} (see commits
+\href{https://github.com/ggobi/DescribeDisplay/commit/688eb626d58f56ec16f7b4a5b6b188312f24645b}{688eb62},
+\href{https://github.com/dkahle/ggmap/commit/d0b5bf3d81b06d761f9966820f45ba06c827cedf}{d0b5bf3},
+\href{https://github.com/jrnold/ggthemes/commit/8e348c89f1c321aa0406e26ac068d4cc35c5a919}{8e348c8},
+and
+\href{https://github.com/jrnold/ggthemes/commit/fd2868aeb8ffa9d4ffa7f0df7bc4ee84ce41f1d5}{fd2868a},
+respectively).
+
+It is noteworthy that as early as October 1, 2012 a Stack Overflow user
+explicitly asked about the availability of a geom and theme extension:
+``Apparently, folk have figured out how to make xkcd style graphs in
+Mathematica and in LaTex. Can we do it R? Ggplot-2-ers? A geom\_xckd
+and/or theme\_xkcd?'' \autocite{Jebyrnes2012} Indeed, along with several
+impressive same-day responses to the question, a new package, xkcd
+\autocite{Torres-Manzanera2025}, was released the following year by
+Emilio Torres Manzanera in an attempt to ``give a satisfactory answer''
+to the Stack Overflow question.
+
+\subsection{ggproto and after (2016-)}\label{ggproto-and-after-2016-}
+
+ggproto, released with ggplot2 2.0.0 in December 2015, streamlined the
+process of extension writing by solving complications with cross-package
+inheritance. In announcing the release, Hadley Wickham wrote:
+
+\begin{quote}
+Perhaps the biggest news in this release is that ggplot2 now has an
+official extension mechanism. This means that others can now easily
+create their own stats, geoms and positions, and provide them in other
+packages. This should allow the ggplot2 community to flourish, even as
+less development work happens in ggplot2 itself.
+\autocite{Wickham2015blog}
+\end{quote}
+
+An ``Extending ggplot2'' vignette was included with the 2.0.0 release,
+providing a detailed how-to guide on creating extensions for the first
+time \autocite{vigggplot2:extending-ggplot2}. Shortly after, the 2nd
+edition of \emph{ggplot2: Elegant Graphics for Data Analysis} was
+published, which also drew attention to the evolution of ggplot2 from a
+standalone package to the hub of an ecosystem, in an ``Add-on Packages''
+section: ``If the built-in tools in ggplot2 don't do what you need, you
+might want to use a special purpose tool built into one of the packages
+built on top of ggplot2'' \autocite[73-4]{Wickham2016}, followed by a
+list of packages that the author ``was familiar with when the book was
+published'': animInt \autocite{Sievert2019}, GGally \autocite{GGally},
+ggbio \autocite{ggbio}, ggdendro \autocite{ggdendro}, ggfortify
+\autocite{ggfortify}, ggenealogy \autocite{ggenealogy}, ggmcmc
+\autocite{ggmcmc}, ggparallel \autocite{ggparallel}, ggtern
+\autocite{ggtern}, ggtree \autocite{ggtree}, granovaGG
+\autocite{granovaGG}, and plotluck \autocite{plotluck}.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=5.76in,height=\textheight,keepaspectratio]{figures/first-release-by-category-1.png}
+
+}
+
+\caption{\label{fig-first-release}Newly released packages with ggplot2
+dependencies have grown steadily since 2010 (left). Those that export
+grammatical components (`in-grammar') saw a significant jump after the
+release of ggproto in 2015 (right).}
+
+\end{figure}%
+
+Not surprisingly, the number of packages that export grammatical
+components increased dramatically following this release and the new
+resources that accompanied it (Figure~\ref{fig-first-release}, right).
+Figure~\ref{fig-first-release-component} breaks this growth down by
+component type, with the dashed line marking the end of 2015.
+Particularly notable are the jumps in the number of geoms, stats, and
+scales from 2015 to 2016.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=6.41in,height=\textheight,keepaspectratio]{figures/abstract-graphic-1.png}
+
+}
+
+\caption{\label{fig-first-release-component}Following the introduction
+of ggproto, the ggplot2 extension ecosystem saw an explosion of new
+grammatical components.}
+
+\end{figure}%
+
+Two community resources grew up alongside the post-ggproto packages.
+Daniel Emaasit started ggplot2-exts.org in January 2016, a month after
+the release of ggproto, to track extensions, and added a browsable
+gallery in July 2016 where authors could register their own packages by
+GitHub pull request. Hiroaki Yutani has maintained it since 2019; in
+2020 it was moved to its current address,
+\href{https://exts.ggplot2.tidyverse.org/gallery/}{exts.ggplot2.tidyverse.org/gallery}.
+The
+\href{https://ggplot2-extenders.github.io/ggplot-extension-club/}{ggplot2
+extenders club}, organized by Evangeline Reynolds and June Choe, held
+its first virtual meeting on March 19, 2022, and has met roughly monthly
+ever since. Most meetings feature an extension author presenting a
+package, with time for feedback and questions. The club welcomes new
+members, who need not have written an extension package themselves to
+participate.
+
+A number of currently popular extensions (Section~\ref{sec-popular})
+were introduced in the years immediately following the release of
+ggproto, among them ggrepel \autocite{ggrepel} for non-overlapping
+labels and ggforce \autocite{ggforce}, both first released in 2016;
+ggraph \autocite{ggraph} and ggridges \autocite{ggridges} in 2017; and
+gganimate \autocite{gganimate} and patchwork \autocite{patchwork} in
+2019. With ggproto, extending ggplot2 became a central feature rather
+than a workaround, and the rest of the paper is in effect an account of
+what was built afterward.
+
+\section{The ecosystem today}\label{the-ecosystem-today}
+
+The self-identified packages make up only a small part of the ggplot2
+ecosystem, 285 of 6,115 packages, and not a representative one
+(Figure~\ref{fig-mosaic}). Not surprisingly, in the gallery and among
+packages with ``gg'' names, the great majority extend ggplot2: they are
+in-grammar extensions, go beyond the core grammar, or provide highly
+versatile and flexible complete plots that work with additional
+grammatical components. Among the other packages with ggplot2
+dependencies, only a small fraction do. Most of these packages provide
+complete plots, few of which extend ggplot2. Many others use ggplot2
+only in their documentation or make little or no use of it. Because this
+group is so large, however, it contains many more extensions than the
+gallery and ``gg'' packages combined.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{figures/mosaic-1.png}
+
+}
+
+\caption{\label{fig-mosaic}Most in-grammar extensions are found outside
+the gallery and ``gg''-named packages. Complete plots are by far the
+largest group, but most of them use ggplot2 rather than extend it.
+Shading within complete plots is based on a closer review (for other
+CRAN packages, a random sample of 200).}
+
+\end{figure}%
+
+\subsection{In-grammar extensions}\label{in-grammar-extensions}
+
+The addition of grammatical components is the kind of extension that the
+``Extending ggplot2'' chapter of the in-progress 3rd edition of
+\emph{ggplot2: Elegant Graphics for Data Analysis} (online only)
+anticipates: ``The ggplot2 package has been designed in a way that makes
+it relatively easy to extend the functionality with new types of the
+common grammar components.'' \autocite{Wickham2025} The analysis that
+follows is based on the 570 packages found by the prefix search.
+
+Figure~\ref{fig-components} shows the distribution of component types
+across extension packages: \texttt{scale\_} is by far the most common,
+followed by \texttt{geom\_}, \texttt{stat\_}, and \texttt{theme\_}, and
+then the remaining three--nearly mimicking the distribution within
+ggplot2 itself.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=5.76in,height=\textheight,keepaspectratio]{figures/components-1.png}
+
+}
+
+\caption{\label{fig-components}The distribution of component types in
+ggplot2 extension packages closely resembles that of ggplot2 itself,
+with the exception of new coordinate systems, of which there are very
+few in extension packages.}
+
+\end{figure}%
+
+Unlike the other components, scales are associated with aesthetic
+mappings, so we can break them down further by type of mapping. The
+scatterplot in Figure~\ref{fig-multiple} (left) labels the most common
+scale extensions. Five of them--fill, colour, color, x, and y--are
+ggplot2 mappings. The scale extensions based on these mappings are
+introduced by a large number of individual packages. In contrast, only a
+handful of packages contributed the high number of edge and pattern
+scales, mappings that do not exist in ggplot2. The 260
+\texttt{scale\_edge\_} components come from four packages--khroma (162)
+\autocite{khroma}, ggraph (84) \autocite{ggraph}, autograph (12)
+\autocite{autograph}, and ggokabeito (2) \autocite{ggokabeito}; all 163
+\texttt{scale\_pattern\_} components are from ggpattern. Thus a high
+number of functions of a particular scale type does not imply that the
+type is popular or widely used across packages.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=5.76in,height=\textheight,keepaspectratio]{figures/multiple-1.png}
+
+}
+
+\caption{\label{fig-multiple}There are clear outliers in the types of
+scale components added by extension packages: fill, colour/color, edge,
+pattern, x and y scales (left). The vast majority of in-grammar
+extension packages export one or two component types (right).}
+
+\end{figure}%
+
+A majority of the in-grammar packages (374 of 570) only export one type
+of component. There is one package, animint2 \autocite{animint2}, that,
+like ggplot2, introduces components of all seven types. Other packages
+with a wide diversity of component types include ggdist
+\autocite{ggdist}, ggforce \autocite{ggforce}, ggh4x \autocite{ggh4x},
+ggtern \autocite{ggtern}, and tidypaleo \autocite{tidypaleo} (six
+component types each), and dcurves \autocite{dcurves}, deeptime
+\autocite{deeptime}, ggalign \autocite{ggalign}, ggridges
+\autocite{ggridges}, ggside \autocite{ggside}, ordr \autocite{ordr}, and
+tidybayes \autocite{tidybayes} (five each). A high number of component
+types may mean that a package provides a full grammar for a particular
+type of plot.
+
+\subsection{Complete plots}\label{complete-plots}
+
+Many packages offer ``complete plots''--functions that wrap code for a
+full ggplot2 plot, allowing users to create complex plots with minimal
+code.
+
+Complete plots fall along a continuum. At one end are versatile
+functions that work with users' own data and remain compatible with the
+rest of the grammar; at the other are simple plot methods that draw a
+package's own results, such as a fitted model. Most complete plots are
+closer to the latter end: We could say that they use ggplot2 rather than
+extend it. In our sample of 200, 164 (82\%) only plot the package's own
+results, 27 (13.5\%) plot users' data in a fixed format, and only 9
+(4.5\%) are versatile tools for visualizing users' own data, the
+``extend ggplot2'' end of the continuum.
+
+One pathway for creating complete plots uses the
+\texttt{ggplot2::autoplot()} generic. With \texttt{autoplot()},
+extenders can specify the complete plot based on the class of the input
+object, contrasting with the typical data frame or tibble input for
+standard ggplot2 plots. Notable examples include autoplot methods for
+tsibble \autocite{tsibble} objects in tidyverts packages, and for a
+variety of object classes from statistical learning algorithms in
+ggfortify \autocite{ggfortify}.
+
+Packages such as ggcharts \autocite{ggcharts}, ggpubr \autocite{ggpubr},
+and ggblanket \autocite{ggblanket} offer many complete plot functions in
+which the grammatical components are hidden from the user, and the
+arguments exposed in the plotting function are based on the preferences
+and priorities of the package author and their audience. These packages
+tend to maintain consistency in user-facing arguments across functions,
+helping users orient themselves within the individual frameworks. The
+goal is generally to make it easier for the user to create common
+ggplot2 charts.
+
+Other packages provide functions for plotting bespoke visualizations
+that would be very difficult to create on the fly with ggplot2 functions
+alone. ggVennDiagram \autocite{ggVennDiagram}, for example, draws Venn
+diagrams from a list of sets. Although data transformation and geom
+construction happen behind the scenes, the user can still customize
+elements such as color/fill scales, labels, and theme elements. Some
+packages that fit this model are calendR \autocite{calendR}, ggflowchart
+\autocite{ggflowchart}, ggpage \autocite{ggpage}, and gganatogram
+\autocite{gganatogram}. All hide the Cartesian axes underlying the
+visuals.
+
+Complete plots may remind users of the chart-template approach that the
+grammar of graphics was designed to move beyond, in which a single
+function call produces a finished plot. Unlike a chart template,
+however, a complete plot remains declarative internally: it breaks a
+complex graphic into existing ggplot2 layers, scales, and themes, and
+returns a ggplot object that users can often continue to modify.
+
+Cynthia Huang advocates for a new approach to complete plots--what she
+refers to as plot helper functions--that involves exposing rather than
+hiding the underlying ggplot2 function calls and retaining ggplot2
+syntax in parameter lists. Her work is an important step in developing
+design principles for extension functions that do not export grammatical
+components \autocite{Huang2024}. In a similar vein, Mitchell O'Hara-Wild
+argues that while plot helpers serve a particular purpose in the ggplot2
+extension ecosystem, their usefulness is undermined by a tendency to add
+more and more style options that make the functions harder to learn and
+use \autocite{oharawild2024ggplotdesign}.
+
+Complete plots and in-grammar extensions handle data preparation
+slightly differently. A complete plot prepares its data once, before the
+plot is built, whereas an in-grammar extension does so within the
+plot-building pipeline, where the data are divided into groups and facet
+panels before the statistics are computed (Section~\ref{sec-started}).
+For this reason, a complete plot may not accommodate additional grouping
+or faceting variables, which an in-grammar extension handles naturally.
+
+There is as yet no consensus on the role of complete plots in the
+ecosystem. Do they truly extend ggplot2? Are they simply wrappers that
+add little value? Should they be rewritten as new in-grammar components?
+Or are they an indispensable part of the ecosystem that merits greater
+recognition? Some advantages and drawbacks are clear, however. Complete
+plots are much easier to write than new ggproto components, which
+require a deep understanding of the grammar and advanced R skills
+\autocite{Huang2024}; on the other hand, as noted above, they are not
+always compatible with the rest of the grammar. Their widespread use
+suggests that they fill an important need.
+
+\subsection{Beyond the core grammar}\label{beyond-the-core-grammar}
+
+The final category of extensions comprises packages that make grammar
+moves beyond what is on offer within base ggplot2. For example,
+gganimate \autocite{gganimate} offers \texttt{transition\_*()},
+\texttt{ease\_*()}, and other families of functions that add animation
+in a way that complements the core ggplot2 grammar. Also, patchwork's
+\autocite{patchwork} powerful plot composition operators feel
+grammatical in their predictability and work beyond the scope of ggplot2
+itself. Other packages that sit in this space--which at once prize
+consistency and composability, and which also take on capabilities
+beyond core ggplot2 functionality--are ggiraph (a framework for
+interactivity) \autocite{ggiraph}, ggfx (a framework for graphical
+filters and effects) \autocite{ggfx}, and ggblend (blend modes for
+layers) \autocite{ggblend}. The category also includes tools that work
+with ggplot2 rather than within its grammar, such as graphical
+interfaces for building plots and packages that add highlights,
+annotations, or extra scales to an existing plot.
+
+\subsection{Popular packages}\label{sec-popular}
+
+We did not study popularity in depth, though we take a quick look at
+download counts from the Posit CRAN mirror. For the twelve months ending
+January 25, 2026, the most downloaded in-grammar extensions were ggrepel
+\autocite{ggrepel}, ggsci \autocite{ggsci}, ggsignif
+\autocite{ggsignif}, ggridges \autocite{ggridges}, ggforce
+\autocite{ggforce}, and ggthemes \autocite{ggthemes}, each with more
+than a million downloads. Among packages that go beyond the core
+grammar, cowplot \autocite{cowplot} and patchwork \autocite{patchwork}
+lead with more than three million downloads each; among complete plots,
+ggpubr \autocite{ggpubr}, GGally \autocite{GGally}, and survminer
+\autocite{survminer} do. Downloads are only a rough measure, however:
+some packages rank high mainly for functionality unrelated to ggplot2,
+such as forecast \autocite{forecast} and Hmisc \autocite{Hmisc}, which
+export a few components, and lme4 \autocite{lme4} and caret
+\autocite{caret}, which provide plot methods for their own results.
+Separating the use of a package's ggplot2 functions from use of the
+package as a whole would require more detailed usage information than
+download counts can provide.
+
+In the next section we turn to the inner workings of ggproto, and
+highlight particular considerations for creating each component type.
+
+\section{Extending grammatical
+components}\label{extending-grammatical-components}
+
+\subsection{Getting started}\label{sec-started}
+
+Transitioning from a ggplot2 user to an in-grammar extension developer
+requires an understanding of \texttt{ggproto}, the object-oriented
+system behind familiar functions like \texttt{geom\_*()},
+\texttt{scale\_*\_*()} and \texttt{facet\_*()}. Introduced in version
+2.0.0 (2015), ggproto lets developers create a new component, such as a
+new \texttt{Stat} or \texttt{Geom}, by inheriting directly from the
+corresponding base prototype and redefining only the methods that need
+to change. As an example, the simplified implementation of
+\texttt{StatMean} below inherits from the base \texttt{Stat} prototype
+and overrides the method \texttt{compute\_group()}:
+
+\begin{verbatim}
+StatMean <- ggproto("StatMean", Stat,
+
+  compute_group = function(data, ...) {
+    data.frame(x = mean(data$x), y = mean(data$y))
+    },
+  
+  required_aes = c("x", "y")
+)
+\end{verbatim}
+
+Unlike class-based systems such as S4, R6, or Reference Classes, which
+require defining a class and instantiating a new object from it (e.g.,
+via \texttt{new()} or \texttt{\$new()}), ggproto is prototype-based:
+once defined as above, \texttt{StatMean} can be used directly within a
+ggplot2 call.
+
+\begin{verbatim}
+library(ggplot2)
+penguins |> 
+  ggplot(aes(x = bill_len, y = bill_dep)) + 
+  geom_point() + 
+  geom_point(stat = StatMean, color = "red")
+\end{verbatim}
+
+When a ggplot2 object is printed, it goes through a three-stage process:
+building (\texttt{ggplot\_build()}), rendering
+(\texttt{ggplot\_gtable()}), and displaying (\texttt{grid.draw()}). The
+building stage is defined through a fixed sequence in which methods from
+different components are invoked. A detailed account of this sequence is
+beyond the scope of this review and interested readers can consult
+\texttt{?ggplot2::Layer} for the details. Once built, the plot object is
+then rendered into a collection of graphical objects (grobs) in the grid
+graphics system \autocite{murrell2005r,murrell2009r}, and displayed on
+the graphics device. Creating an in-grammar extension typically involves
+defining new ggproto objects that redefine certain methods of an
+existing prototype. When the new extension is used, the building process
+calls these methods at the appropriate stage, producing the intended
+behavior of the new component.
+
+As an example, the \texttt{StatMean} ggproto above defines a
+transformation in \texttt{compute\_group()} that calculates the mean of
+the \texttt{x} and \texttt{y} variables for each group. The build
+process begins by setting up the coordinate system and facets, among
+other steps, before reaching the statistical transformation stage, where
+\texttt{StatMean}'s \texttt{compute\_group()} method is invoked to
+compute the mean bill length and bill depth, after which the remaining
+steps in the pipeline continue.
+
+In the following sections, rather than providing an implementation
+tutorial for each ggproto component, we describe the conceptual role of
+each component, different ways in which each component can be extended,
+and the design considerations involved in choosing one component over
+another for implementation. We also provide examples from CRAN packages
+that extend each component, which new extenders can learn from.
+
+\subsection{Stat}\label{sec-stat}
+
+The \texttt{Stat} component prescribes a statistical procedure that
+operates on the data to produce some estimates, summaries, or fitted
+values. For example, \texttt{ggplot2::StatCount} aggregates individual
+observations into group-level counts and creates a new variable,
+\texttt{count}, which can be accessed via \texttt{after\_stat()}. More
+complex examples include \texttt{plotROC::StatRoc} for calculating ROC
+curves \autocite{plotROC}, \texttt{ggalluvial::StatAlluvium} for
+alluvial plots \autocite{ggalluvial} or \texttt{ggHoriPlot::StatHorizon}
+for horizon plots \autocite{ggHoriPlot}.
+
+The \texttt{Stat} component provides a natural mechanism for
+incorporating new statistical procedures into ggplot2 extensions. A
+recommended design pattern is to write the core computation as a
+standalone function and implement a new \texttt{Stat} ggproto whose
+\texttt{compute\_group()} or \texttt{compute\_panel()} method, depending
+on whether the computation applies per group or across the whole panel,
+calls that function. This separation gives users direct access to the
+raw numerical output outside of the visualization pipeline, while the
+resulting \texttt{Stat*} can still be exposed through a
+\texttt{stat\_*()} constructor and work together with \texttt{geom\_*()}
+and other components in ggplot2.
+
+\subsection{Geom}\label{sec-geom}
+
+A \texttt{Geom*} object is responsible for determining how transformed
+data are rendered on the graphics device. It does so by mapping the
+computed statistics to one or more grobs, the fundamental elements that
+can be drawn on the graphics device. Extending a \texttt{Geom} can be
+relatively simple: a new statistic may be rendered by reusing an
+existing \texttt{Geom*}, or by defining how the new statistic should be
+decomposed and mapped to a combination of existing grobs. More complex
+extensions may instead require defining new grobs that provide the
+appropriate graphical representation of the computed data.
+
+When a \texttt{Stat*} component can be drawn directly with an existing
+\texttt{Geom}, this involves implementing a \texttt{Geom*} ggproto
+object inheriting from the existing \texttt{Geom} and a corresponding
+constructor, \texttt{geom\_*()}, as the user interface. For the
+\texttt{StatMean} example in Section~\ref{sec-started}, rather than
+using \texttt{geom\_point(stat\ =\ StatMean,\ ...)}, we can define a
+\texttt{GeomMean} that inherits from \texttt{GeomPoint} and a
+\texttt{geom\_mean()} for users to call directly. Similar examples
+include \texttt{ggdensity::geom\_hdr()} \autocite{ggdensity}, which uses
+\texttt{GeomPolygon} to render highest density regions, and
+\texttt{ggraph::geom\_node\_point()} \autocite{ggraph}, which uses
+\texttt{GeomPoint} to render nodes in a network graph.
+
+A variation of this case is creating a new \texttt{Geom} that inherits
+from an existing one, but with some modifications. For example, both
+\texttt{GeomLine} and \texttt{GeomStep} inherit from \texttt{GeomPath}
+but differ in how the points are connected. Specifically,
+\texttt{GeomLine} orders the data by increasing \texttt{x} values in
+\texttt{GeomLine\$setup\_data()}, while \texttt{GeomStep} rearranges the
+data within \texttt{GeomStep\$draw\_panel()} to produce stepwise
+connections. The \texttt{ggraph::GeomEdgeParallelPath} \autocite{ggraph}
+and \texttt{ggpattern::GeomBarPattern} \autocite{ggpattern} are other
+examples of this type of extension, where the new \texttt{Geom} inherits
+from an existing one (\texttt{GeomEdgePath} and
+\texttt{GeomRectPattern}) but overrides certain parts to achieve the
+desired rendering behavior.
+
+When no existing \texttt{Geom} can be directly reused, a new
+\texttt{Geom} can be implemented by composing existing grobs. In this
+case, the \texttt{draw\_panel()} method of the new \texttt{Geom} ggproto
+is responsible for constructing the appropriate grob or grobs from the
+computed data. The \texttt{draw\_panel()} method receives a data frame
+containing the computed statistics for all groups in the panel, and it
+determines how to map these statistics to the arguments of one or more
+grobs. For example, \texttt{ggimg::GeomRectImage} \autocite{ggimg}
+renders images as \texttt{rasterGrob}s, so it needs to define how the
+positional inputs required by the grob (\texttt{x}, \texttt{y},
+\texttt{width}, and \texttt{height}) are derived from the aesthetics
+(\texttt{xmin}, \texttt{xmax}, \texttt{ymin}, and \texttt{ymax}). In the
+example of \texttt{ggh4x::GeomOutlinePoint} \autocite{ggh4x}, points and
+their outlines are constructed as separate grobs and combined into a
+\texttt{grobTree} for rendering. Other examples of combining multiple
+existing grobs include \texttt{ggsignif::GeomSignif} \autocite{ggsignif}
+(a \texttt{textGrob} and a \texttt{segmentGrob}),
+\texttt{ggalluvial::GeomAlluvium} \autocite{ggalluvial} (two
+\texttt{xsplineGrob}s), and \texttt{ggrepel::GeomTextRepel}
+\autocite{ggrepel} (two \texttt{pointsGrob}s).
+
+The most complex \texttt{Geom} extensions involve defining entirely new
+grobs with customized content. For example,
+\texttt{ggrepel::GeomTextRepel} and \texttt{ggrepel::GeomLabelRepel}
+\autocite{ggrepel} each create a customized \texttt{gTree} class
+(\texttt{textrepeltree} and \texttt{labelrepeltree}, respectively) and
+implement the relevant \texttt{makeContent} methods to define the final
+placement of text and labels at draw time. Similarly,
+\texttt{ggarrow::GeomArrow} \autocite{ggarrow} defines a new
+\texttt{arrow\_path} grob with its own \texttt{makeContent} method to
+render arrows.
+
+\subsection{Position}\label{position}
+
+The \texttt{Position} component, the third required element of a layer
+alongside \texttt{Stat} and \texttt{Geom}, is responsible for applying
+positional adjustments to manage overplotting and control the placement
+of graphical elements, such as dodging, jittering, nudging, and
+stacking. As with \texttt{Stat} and \texttt{Geom}, a \texttt{Position}
+adjustment is implemented as a \texttt{Position*} ggproto object and
+exposed to users through a \texttt{position\_*()} constructor.
+
+Position adjustments are applied after statistical transformation in the
+plot-building pipeline. To determine appropriate offsets and spacing
+that avoid overlap, a position adjustment needs to consider all
+graphical elements jointly in the canvas, rather than operating
+independently within each group. Hence, unlike \texttt{Stat} and
+\texttt{Geom} components, the \texttt{Position} ggproto does not have a
+\texttt{compute\_group()} method and instead is implemented at the
+entire layer, \texttt{compute\_layer()}, or within each panel,
+\texttt{compute\_panel()}.
+
+New position extensions typically arise when more specific layout rules
+are needed. Examples include arranging graphical elements using
+dedicated algorithms, such as the beeswarm algorithm and Tukey texturing
+in \texttt{ggbeeswarm::PositionBeeswarm} and
+\texttt{ggbeeswarm::PositionQuasirandom} \autocite{ggbeeswarm}, or the
+sunflower and circle-packing algorithms in
+\texttt{vayr::PositionSunflower} and \texttt{vayr::PositionCirclepack}
+\autocite{vayr}.
+
+\subsection{Scale and guide}\label{scale-and-guide}
+
+Scales and guides often work together to construct axes and legends from
+the aesthetic mappings. A \texttt{Scale} component takes the aesthetic
+values specified in the \texttt{aes()} mapping and outputs the values
+needed to construct axes and legends. For example, from the
+\texttt{aes(x\ =\ ...)} mapping, the \texttt{Scale} component determines
+the range of the x-axis, applies any transformation (e.g.,
+\texttt{log10}), and computes the breaks needed to construct the axis
+ticks. Similarly, when \texttt{color} is mapped to a continuous
+variable, the \texttt{Scale} component maps each observation's value
+onto a continuous color gradient and produces the hex code for each
+observation. A \texttt{Scale} component typically follows the naming
+convention
+\texttt{scale\_\textless{}aes\textgreater{}\_\textless{}type\textgreater{}}
+and can generally be extended by introducing a new aesthetic
+(\texttt{scale\_\textless{}new\_aes\textgreater{}\_\textless{}type\textgreater{}()}),
+a new type
+(\texttt{scale\_\textless{}aes\textgreater{}\_\textless{}new\_type\textgreater{}()}),
+or both
+(\texttt{scale\_\textless{}new\_aes\textgreater{}\_\textless{}new\_type\textgreater{}()}).
+
+New \texttt{Scale} extensions give users the same control over a new
+aesthetic that built-in scales give over standard aesthetics. This is
+recommended when a \texttt{Stat} or \texttt{Geom} extension introduces
+an aesthetic that no built-in \texttt{Scale} recognizes. For example,
+\texttt{ggraph::geom\_edge\_link()} \autocite{ggraph} introduces a few
+new edge-specific aesthetics, e.g., \texttt{edge\_color}. The
+corresponding \texttt{Scale} extension,
+\texttt{ggraph::scale\_edge\_color\_brewer()}, then allows users to
+customize edge color.
+
+A \texttt{Scale} extension can also introduce a new type of scale for an
+existing aesthetic, such as when the aesthetic is a new vector class and
+ggplot2 needs to know how to train and map it onto the axis or legend.
+As an example, in the ggupset package \autocite{ggupset}, the \texttt{x}
+aesthetic is mapped to a list-column that records the sets each
+observation belongs to. To work with such an \texttt{x} aesthetic,
+ggplot2 needs instructions on what constitutes the domain of the x-axis
+and how the sets are mapped to the positions along the x-axis. This is
+implemented in \texttt{ggupset::scale\_x\_upset()}, a new \texttt{Scale}
+extension that defines the \texttt{train()} and \texttt{map()} methods.
+The \texttt{Scale} component is not responsible for drawing the complex
+upSet diagram of linked points, which is handled by the \texttt{Guide}
+component that we will introduce next.
+
+A \texttt{Guide} component determines how the mapped values produced by
+the \texttt{Scale} component are translated into grobs to be displayed
+on the plot. Consider the \texttt{Scale} and \texttt{Guide} extension
+for adding a dendrogram. The dendrogram does not change the positions of
+the categories along the axis, hence the \texttt{Scale} extension,
+\texttt{legendry::scale\_x/y\_dendro()} \autocite{legendry}, is
+implemented primarily as a wrapper around \texttt{discrete\_scale()}.
+Meanwhile, the \texttt{Guide} extension,
+\texttt{legendry::guide\_axis\_dendro()}, performs the main work of
+parsing the tree structure as grobs to draw the dendrogram along the
+axis.
+
+There are a number of \texttt{Scale} extensions that provide new colour
+palettes in the format of
+\texttt{scale\_\textless{}color/fill\textgreater{}\_\textless{}palette\textgreater{}()}.
+Given their relative simplicity, these scale functions can often be the
+entry point for first-time extension developers. However, developers
+should be aware that new scale extensions are not always necessary when
+the primary purpose of the extension is to provide new palette(s). An
+alternative is to export the palette itself and direct users to the
+\texttt{palette} argument of an existing color scale, such as
+\texttt{scale\_\textless{}color/fill\textgreater{}\_\textless{}continuous/brewer\textgreater{}()}.
+For example, \texttt{ggthemes} also exports \texttt{economist\_pal()},
+allowing the Economist palette to be used as
+\texttt{scale\_color\_discrete(palette\ =\ ggthemes::economist\_pal())}.
+This approach is slightly more verbose, but avoids adding a new scale
+extension for each palette.
+
+\subsection{Facet and coordinate}\label{facet-and-coordinate}
+
+The \texttt{Facet} component offers layouts for splitting a plot into
+multiple panels based on one or more categorical variables. The
+\texttt{Facet} component is responsible for determining how the data are
+partitioned into panels, how the panels are arranged in the final
+layout, and how the axes and labels are displayed. Extending
+\texttt{Facet} typically involves implementing two key methods:
+\texttt{compute\_layout()}, which determines the panel layout (e.g., the
+number of panels and their arrangement), and \texttt{map\_data()}, which
+assigns each row of data to a panel defined in that layout. The geofacet
+package \autocite{geofacet} provides a large selection of spatially
+structured grids that place each panel of filtered subregional data
+roughly in its geographical location, offering the benefits of a spatial
+layout. Calendar-based temporal layouts can be created with
+\texttt{sugrrants::facet\_calendar()} \autocite{sugrrants}. Besides
+these cases, it may appear that there is limited scope for new
+\texttt{Facet} extensions. A useful question when designing a new
+\texttt{Facet} is: what domain-specific layouts do people \emph{already}
+use to organize, interpret, and compare information across panels? For
+example, arranging panels according to a keyboard layout could offer an
+intuitive way to visualize key-specific characteristics of a keyboard,
+such as the frequency with which each key is pressed across different
+types of writing. Similarly, arranging panels according to the periodic
+table could be a natural way to compare properties of chemical elements.
+
+For coordinate systems, a similar question arises: under what
+circumstances are existing transformed coordinate systems insufficient,
+such that a new coordinate system is required? A visualization that
+relies on a different underlying arithmetic for interpreting position,
+distance, or angle may motivate the creation of a new coordinate system.
+Examples include spatial coordinates that depend on map projections
+(\texttt{ggplot2::coord\_sf()}) or ternary coordinates based on
+barycentric geometry (\texttt{ggtern::coord\_tern()}).
+
+\subsection{Theme}\label{theme}
+
+Unlike the ggproto-based components discussed above, \texttt{Theme}
+extensions rely on a different mechanism: a \texttt{theme\_*()} object
+is a list of \texttt{element\_*()} specifications, and each
+\texttt{element\_*()} is an S3-classed object rendered through the
+\texttt{element\_grob()} generic rather than a ggproto method. Extending
+\texttt{Theme} therefore takes one of two forms: modifying an existing
+theme template, or defining a new type of \texttt{element\_*()}.
+
+Modifying an existing theme template is one of the easiest ggplot2
+extensions. This can be done by using the \texttt{\%+replace\%} operator
+to override specific \texttt{element\_*()} entries in an existing
+\texttt{theme\_*()}'s list. These extensions, e.g.,
+\texttt{ggthemes::theme\_map()} \autocite{ggthemes}, provide convenient
+shortcuts to adopt a modified theme without repeatedly specifying the
+same set of theme adjustments.
+
+New \texttt{element\_*()} types introduce new non-data components of a
+plot, i.e., titles, labels, fonts, background, gridlines, and legends.
+They can be built by subclassing an existing element and providing a new
+\texttt{element\_grob()} method that renders a different kind of grob in
+its place. For example, \texttt{mlbplotR::element\_mlb\_logo()}
+\autocite{mlbplotR} and \texttt{nflplotR::element\_nfl\_headshot()}
+\autocite{nflplotR} subclass \texttt{element\_text()} and implement
+\texttt{element\_grob()} methods that return a \texttt{rasterGrob}
+instead of a text grob, allowing axis labels to be replaced with logo or
+headshot images. Similarly, \texttt{ggtext::element\_markdown()}
+\autocite{ggtext} subclasses \texttt{element\_text()} and overrides
+\texttt{element\_grob()} to render \texttt{gridtext::richtext\_grob()}
+\autocite{gridtext} for markdown- and HTML-formatted text within themes.
+
+\section{Discussion}\label{discussion}
+
+Nearly two decades after its first release in 2007, ggplot2 has grown
+from a single R package into the hub of a large and varied ecosystem.
+The introduction of ggproto in 2015 marked a turning point: it gave
+developers a formal mechanism for adding new grammatical components, and
+the number and diversity of extension packages grew substantially
+thereafter. In this review, we divided ggplot2 extensions into three
+types (in-grammar extensions, complete plots, and packages that work
+beyond the core grammar), used this classification to map the packages
+that build on ggplot2, and provided a component-by-component guide to
+writing in-grammar extensions.
+
+This mapping shows that neither community labels nor ggplot2
+dependencies give an accurate picture of the ecosystem. Most in-grammar
+extensions are neither listed in the extension gallery nor named with a
+``gg'' prefix, so catalogs based on self-identification understate how
+many packages extend the grammar. At the same time, counting every
+package with a ggplot2 dependency overstates it: most of these packages
+provide complete plots for displaying the package's own results, which
+do not truly extend ggplot2.
+
+Several directions for future work follow from this review. First, the
+5,830 packages outside the self-identified group were classified largely
+automatically. Sorting the complete plots among them more precisely
+along the continuum from extending to using ggplot2 would require a
+closer review than our sample of 200 allows, and we did not search them
+for packages that go beyond the core grammar. Second, our
+component-by-component guide is a first attempt at helping R users new
+to extension development, and more resources of this kind are needed.
+Third, we think more attention should be paid to best practices, both
+for in-grammar extensions and, following Huang \autocite{Huang2024} and
+O'Hara-Wild \autocite{oharawild2024ggplotdesign}, for complete plots.
+Finally, the packages that go beyond the core grammar merit closer
+study. They are the most diverse of the three types, and examining them
+in more detail may shed light on whether they move us closer to a
+unified grammar of graphics, a question taken up at the Grand Unified
+Grammar of Graphics (GUGOG) workshop at IEEE VIS 2026
+\autocite{GUGOG2026}.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+The authors would like to thank the anonymous reviewers for their
+thoughtful comments, as well as Cynthia Huang and Mitchell O'Hara-Wild
+for valuable feedback on the manuscript. This article was created with
+Quarto \autocite{quarto} and the source material for this paper is
+available at \url{https://github.com/jtr13/comp-stat-review}.
+
+
+\printbibliography[title=References]
+
+
+
+\end{document}
